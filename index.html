@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Koperasi Nelayan Merah Putih - Home</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .hero-bg {
+            background: linear-gradient(rgba(19, 127, 236, 0.9), rgba(19, 127, 236, 0.7)), url('https://images.unsplash.com/photo-1534447677768-be436bb09401?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200 min-h-screen">
+
+    <!-- Header -->
+    <header class="hero-bg text-white py-20 px-6 text-center shadow-lg">
+        <div class="max-w-4xl mx-auto">
+            <div class="inline-block bg-white/20 p-4 rounded-full mb-6 backdrop-blur-md">
+                <span class="material-icons text-5xl">sailing</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4">Koperasi Nelayan Merah Putih</h1>
+            <p class="text-xl opacity-90 mb-8">Sistem Informasi Terpadu untuk Kesejahteraan Nelayan Indonesia</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#modules" class="px-8 py-3 bg-white text-primary font-bold rounded-lg shadow-xl hover:bg-slate-100 transition-all">Jelajahi Modul</a>
+                <a href="stitch6/halaman_masuk_sistem_terpadu_kkp/code.html" class="px-8 py-3 bg-primary border-2 border-white/50 text-white font-bold rounded-lg hover:bg-white/10 transition-all">Masuk Ke Sistem</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="modules" class="max-w-7xl mx-auto p-6 md:p-12">
+
+        <!-- Akses & Akun -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="material-icons text-primary">key</span> Akses & Manajemen Akun
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="stitch6/halaman_masuk_sistem_terpadu_kkp/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Halaman Masuk</h3>
+                    <p class="text-sm text-slate-500 mt-2">Pintu masuk utama ke Sistem Terpadu KKP.</p>
+                </a>
+                <a href="stitch6/registrasi_pengguna_ahli_&_verifikator/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Registrasi Verifikator</h3>
+                    <p class="text-sm text-slate-500 mt-2">Pendaftaran bagi ahli dan verifikator eksternal.</p>
+                </a>
+                <a href="stitch6/manajemen_persetujuan_akun_sistem/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Persetujuan Akun</h3>
+                    <p class="text-sm text-slate-500 mt-2">Panel admin untuk menyetujui akses pengguna baru.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Kelompok & Anggota -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="material-icons text-primary">groups</span> Kelompok & Anggota Nelayan
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="stitch1/member_profile_&_personal_data_entry/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Registrasi Anggota</h3>
+                    <p class="text-sm text-slate-500 mt-2">Input data personal nelayan terintegrasi Dukcapil.</p>
+                </a>
+                <a href="stitch1/group_profile_&_legality_management/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Profil Kelompok</h3>
+                    <p class="text-sm text-slate-500 mt-2">Manajemen legalitas dan profil kelompok nelayan.</p>
+                </a>
+                <a href="stitch1/kkp_member_&_group_document_verification/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Verifikasi Dokumen</h3>
+                    <p class="text-sm text-slate-500 mt-2">Proses validasi dokumen fisik dan digital.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Perencanaan -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="material-icons text-primary">analytics</span> Perencanaan & Dashboard
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <a href="stitch2/kkp_administrator_dashboard_overview/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Admin Dashboard</h3>
+                    <p class="text-sm text-slate-500 mt-2">Ikhtisar data operasional KKP.</p>
+                </a>
+                <a href="stitch2/spatial_data_&_site_mapping_module/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Mapping GIS</h3>
+                    <p class="text-sm text-slate-500 mt-2">Data spasial dan pemetaan lokasi proyek.</p>
+                </a>
+                <a href="stitch2/knmp_project_type_selection_wizard/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Pemilihan Proyek</h3>
+                    <p class="text-sm text-slate-500 mt-2">Wizard seleksi jenis bantuan KNMP.</p>
+                </a>
+                <a href="stitch2/automated_budget_estimation_(hps)_tool/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Estimasi HPS</h3>
+                    <p class="text-sm text-slate-500 mt-2">Alat bantu estimasi anggaran otomatis.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Pengajuan -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="material-icons text-primary">description</span> Proses Pengajuan Proposal
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="stitch3/knmp_project_type_selection_wizard/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Wizard Proyek (v2)</h3>
+                    <p class="text-sm text-slate-500 mt-2">Alternatif alur pemilihan proyek.</p>
+                </a>
+                <a href="stitch3/proposal_step_2:_knmp_project_selection/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Seleksi Proposal</h3>
+                    <p class="text-sm text-slate-500 mt-2">Tahap lanjutan pemilihan detail bantuan.</p>
+                </a>
+                <a href="stitch3/proposal_step_5:_final_review_&_submission/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Submit Proposal</h3>
+                    <p class="text-sm text-slate-500 mt-2">Review akhir dan pengiriman proposal.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Verifikasi -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="material-icons text-primary">fact_check</span> Verifikasi Bertingkat
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <a href="stitch4/kkp_verification_step_1:_admin_&_legality/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Verifikasi Admin</h3>
+                    <p class="text-sm text-slate-500 mt-2">Pengecekan kelengkapan legalitas.</p>
+                </a>
+                <a href="stitch4/kkp_verification_step_2:_technical_&_gis_review/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Review Teknis</h3>
+                    <p class="text-sm text-slate-500 mt-2">Validasi teknis dan kesesuaian GIS.</p>
+                </a>
+                <a href="stitch4/kkp_verification_step_3:_budget_fairness_review/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Review Anggaran</h3>
+                    <p class="text-sm text-slate-500 mt-2">Audit kewajaran biaya yang diajukan.</p>
+                </a>
+                <a href="stitch4/kkp_verification_step_4:_final_multi-tier_approval/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Persetujuan Akhir</h3>
+                    <p class="text-sm text-slate-500 mt-2">Otorisasi multi-level pejabat KKP.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Monitoring Dashboards -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="material-icons text-primary">dashboard</span> Monitoring & Dashboard Peran
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="stitch5/system_administrator_dashboard/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">SysAdmin Dashboard</h3>
+                    <p class="text-sm text-slate-500 mt-2">Pemantauan kesehatan sistem global.</p>
+                </a>
+                <a href="stitch5/kkp_executive_budget_monitoring_dashboard/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Executive Monitoring</h3>
+                    <p class="text-sm text-slate-500 mt-2">Dashboard anggaran tingkat tinggi.</p>
+                </a>
+                <a href="stitch5/personal_fisherman_profile_dashboard/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Profil Nelayan</h3>
+                    <p class="text-sm text-slate-500 mt-2">Portal mandiri nelayan terdaftar.</p>
+                </a>
+                <a href="stitch5/fishing_group_management_dashboard/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Dashboard Kelompok</h3>
+                    <p class="text-sm text-slate-500 mt-2">Panel manajemen pengurus kelompok.</p>
+                </a>
+                <a href="stitch5/external_academic_verifier_dashboard/code.html" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all hover:shadow-lg">
+                    <h3 class="font-bold text-lg group-hover:text-primary transition-colors">Verifikator Akademik</h3>
+                    <p class="text-sm text-slate-500 mt-2">Dashboard tinjauan ilmiah eksternal.</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4">
+                <div class="bg-primary/10 p-2 rounded-lg text-primary">
+                    <span class="material-icons">sailing</span>
+                </div>
+                <div>
+                    <h4 class="font-bold">Koperasi Nelayan Merah Putih</h4>
+                    <p class="text-xs text-slate-500">© 2024 Kementerian Kelautan dan Perikanan</p>
+                </div>
+            </div>
+            <div class="flex gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
+                <a href="#" class="hover:text-primary">Tentang Kami</a>
+                <a href="#" class="hover:text-primary">Panduan</a>
+                <a href="#" class="hover:text-primary">Hubungi Kami</a>
+            </div>
+        </div>
+    </footer>
+
+<script src="./global-nav.js"></script></body>
+</html>
