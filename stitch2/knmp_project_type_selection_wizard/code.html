@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KNMP Project Type Selection Wizard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 min-h-screen flex flex-col font-display">
+<!-- Header -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-primary p-2 rounded-lg">
+<span class="material-icons text-white">anchor</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">KNMP Wizard</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Kementerian Kelautan dan Perikanan</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex flex-col items-end mr-2">
+<span class="text-sm font-medium">Budi Santoso</span>
+<span class="text-xs text-slate-500">Kelompok Nelayan Jaya</span>
+</div>
+<button class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-slate-700">
+<span class="material-icons text-slate-600 dark:text-slate-300">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row gap-8">
+<!-- Sidebar Progress Tracker -->
+<aside class="w-full md:w-64 flex-shrink-0">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 sticky top-24">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-6">Proposal Progress</h3>
+<nav class="space-y-6">
+<!-- Step 1: Active -->
+<div class="flex gap-4 items-start">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-sm font-bold z-10 relative">1</div>
+<div class="absolute top-8 left-4 w-0.5 h-10 bg-slate-200 dark:bg-slate-800"></div>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Project Type</p>
+<p class="text-xs text-slate-500 mt-1">Select prototype</p>
+</div>
+</div>
+<!-- Step 2: Pending -->
+<div class="flex gap-4 items-start">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 text-sm font-bold z-10 relative">2</div>
+<div class="absolute top-8 left-4 w-0.5 h-10 bg-slate-200 dark:bg-slate-800"></div>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500">Location</p>
+<p class="text-xs text-slate-400 mt-1">Site details</p>
+</div>
+</div>
+<!-- Step 3: Pending -->
+<div class="flex gap-4 items-start">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 text-sm font-bold z-10 relative">3</div>
+<div class="absolute top-8 left-4 w-0.5 h-10 bg-slate-200 dark:bg-slate-800"></div>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500">Group Identity</p>
+<p class="text-xs text-slate-400 mt-1">Legal documents</p>
+</div>
+</div>
+<!-- Step 4: Pending -->
+<div class="flex gap-4 items-start">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 text-sm font-bold z-10 relative">4</div>
+</div>
+<div>
+<p class="text-sm font-medium text-slate-500">Review</p>
+<p class="text-xs text-slate-400 mt-1">Final submission</p>
+</div>
+</div>
+</nav>
+<div class="mt-10 p-4 bg-primary/10 rounded-lg border border-primary/20">
+<p class="text-xs text-primary font-medium flex items-center gap-2">
+<span class="material-icons text-sm">info</span>
+                        Need Assistance?
+                    </p>
+<p class="text-[11px] text-slate-600 dark:text-slate-400 mt-1">Contact your regional KKP facilitator for guidance on standards.</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<div class="flex-grow space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Select Building Prototype</h2>
+<p class="text-slate-500 dark:text-slate-400">Choose the infrastructure that best matches your group's needs and harbor conditions.</p>
+</div>
+</div>
+<!-- Filters -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap gap-3 items-center">
+<div class="relative flex-grow max-w-md">
+<span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary text-sm" placeholder="Search prototypes..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg">All Types</button>
+<button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-medium rounded-lg hover:bg-slate-200">Storage</button>
+<button class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-medium rounded-lg hover:bg-slate-200">Processing</button>
+</div>
+</div>
+<!-- Prototype Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 1 (Selected) -->
+<div class="group relative bg-white dark:bg-slate-900 rounded-xl border-2 border-primary ring-4 ring-primary/10 overflow-hidden cursor-pointer transition-all">
+<div class="aspect-video overflow-hidden relative">
+<img alt="Shelter Prototype" class="w-full h-full object-cover" data-alt="Modern open-air fishing shelter architectural rendering" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwg91aFWvv5CFk_kgBJUK3aWN0nLbwG6nFO9kXFXIid28vm9fKlD_jOM09oQD9jpICZ9ksWPIsTHiT6MCj926Nj6ReNjXNSA-jEBu_BVAbfaxKVigjIvIAk6t7ywOQ3U2kEzRPPSKqaB3LNkJMaa58xua0nip8kcEemHkxLAdDUmKvF8R8O4DAVl-c6O0j1DIQYcJIJKeWo4BwzcIhY4BrreVCouP3a6w6RdTprrYkQ6SGBp59u76doh9K3sqMlfeFXsSK8nbeYg"/>
+<div class="absolute top-3 right-3 bg-primary text-white p-1 rounded-full shadow-lg">
+<span class="material-icons text-base block leading-none">check_circle</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase rounded tracking-wider">Storage &amp; Docking</span>
+<span class="text-xs font-semibold text-slate-400">ID: KNMP-S01</span>
+</div>
+<h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Shelter Pendaratan Ikan</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4">Standardized open-air structure for fish sorting, net repair, and temporary catch storage.</p>
+<div class="flex items-center gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+<span class="material-icons text-sm">straighten</span>
+<span class="text-xs font-medium">12m x 24m</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+<span class="material-icons text-sm">groups</span>
+<span class="text-xs font-medium">Up to 30 Nelayan</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden cursor-pointer transition-all hover:border-primary/50 hover:shadow-lg">
+<div class="aspect-video overflow-hidden relative">
+<img alt="Ice Factory Prototype" class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all" data-alt="Industrial portable ice factory container design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqyy2YwEm3a-sGFL_z_ZNcIZh0M0sTdrzPsRtEimqWfrzNeSZco-A491Xua7cR_p33tvOpsH3RFfkra2XgoRXJDj0AH7fAuCq2thGnOgLjp4KH_vvwHGiDjFaJEWl2r0_CGJ_lcp_SOp6r2uL2tqLqx-zZWMPE-cAk_AFIGqneSfgz96sQPRsX4hy8v7LkGuIKof8cGZK00dPXKIjoQzEWx_Myy8QZNyKNmhaMId1KwxhNfGOjNhusysOfjdiFPZUQq6rP5WKrQQ"/>
+</div>
+<div class="p-5">
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-bold uppercase rounded tracking-wider">Processing</span>
+<span class="text-xs font-semibold text-slate-400">ID: KNMP-P02</span>
+</div>
+<h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Pabrik Es Portable</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4">Containerized ice production unit to maintain the cold chain and improve fish quality.</p>
+<div class="flex items-center gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+<span class="material-icons text-sm">straighten</span>
+<span class="text-xs font-medium">6m x 12m</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+<span class="material-icons text-sm">ac_unit</span>
+<span class="text-xs font-medium">1.5 Ton/Day</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden cursor-pointer transition-all hover:border-primary/50 hover:shadow-lg">
+<div class="aspect-video overflow-hidden relative">
+<img alt="Fisherman Kiosk Prototype" class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all" data-alt="Small wooden kiosk for selling fishing supplies" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbiju3Ns6MECWqaexXn9iq1NOKXW64XmaMMmd_pCm_7jo-QTWEXAh1pOVx-OzcKqOC8ifm-Q8QkGLa5lSM1ad9a6tF6_5g1CI4xgwSivB_-YUEHGYePyazbbvImJAarqZrbqPQ8sd0Hgwyo6bdtAHMRGZP62Blzi2Uh4BoyI0czpD9EqL5afgOD7V0mTBbdQoKQthKtle6lEXt2ajsUMgYz7lML-hmaWRGyJBC5zd7WFJ76BXSjvvgYhenp7zGI_GtvlsSUS0NQA"/>
+</div>
+<div class="p-5">
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-bold uppercase rounded tracking-wider">Commerce</span>
+<span class="text-xs font-semibold text-slate-400">ID: KNMP-C03</span>
+</div>
+<h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Kios Nelayan Modern</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4">Retail unit for fishing gear, basic groceries, and fuel supplies for local fishermen.</p>
+<div class="flex items-center gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+<span class="material-icons text-sm">straighten</span>
+<span class="text-xs font-medium">4m x 4m</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+<span class="material-icons text-sm">storefront</span>
+<span class="text-xs font-medium">Modular</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden cursor-pointer transition-all hover:border-primary/50 hover:shadow-lg">
+<div class="aspect-video overflow-hidden relative">
+<img alt="Cold Storage" class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all" data-alt="Large industrial refrigerator storage room blueprint" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7WpHJh8N016aF5JpjN8pVVCgOK9cPySKTa-X25-t9SkUWXJ4_P_vvkpfsbJVq4DYK1msdHSm8gz8j0mRJzKG3bY1NGeWAZg5NpiQYHLCi9dNiGfmDG7T7NUv_C50jKSlEqUGYUCZvZ7HVgtYleEQ2pHtlUaFkRkAXi7aN7Og2i6wW0oJhcR4C4WgQv5p8SL3uHBEEtQGqV1XxkT_n_5_2avPBJFPQGZAX8B2_9E0Aop1TCZVbIln_d-fqMYYzFC7Hf2Y6PtAZLA"/>
+</div>
+<div class="p-5">
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-bold uppercase rounded tracking-wider">Storage</span>
+<span class="text-xs font-semibold text-slate-400">ID: KNMP-S05</span>
+</div>
+<h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Cold Storage Komunal</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-4">High-capacity frozen storage for preserving surplus catch during peak seasons.</p>
+<div class="flex items-center gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+<span class="material-icons text-sm">straighten</span>
+<span class="text-xs font-medium">8m x 15m</span>
+</div>
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+<span class="material-icons text-sm">thermostat</span>
+<span class="text-xs font-medium">-20°C Cap.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation -->
+<div class="flex items-center justify-between pt-10 mt-6 border-t border-slate-200 dark:border-slate-800">
+<button class="flex items-center gap-2 px-6 py-3 text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+<span class="material-icons">arrow_back</span>
+                    Cancel Proposal
+                </button>
+<div class="flex items-center gap-4">
+<div class="hidden sm:block text-right">
+<p class="text-[10px] font-bold uppercase text-slate-400">Selected Type</p>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Shelter Pendaratan Ikan</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-lg font-bold flex items-center gap-2 shadow-lg shadow-primary/20 transition-transform active:scale-95">
+                        Next: Location Details
+                        <span class="material-icons text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Meta -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6">
+<div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-slate-500 dark:text-slate-400">© 2024 Redesain KNMP - KKP Republik Indonesia. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-xs text-slate-500 dark:text-slate-400 hover:text-primary underline-offset-4" href="#">Technical Standards</a>
+<a class="text-xs text-slate-500 dark:text-slate-400 hover:text-primary underline-offset-4" href="#">Legal Disclaimer</a>
+<a class="text-xs text-slate-500 dark:text-slate-400 hover:text-primary underline-offset-4" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+</body></html>

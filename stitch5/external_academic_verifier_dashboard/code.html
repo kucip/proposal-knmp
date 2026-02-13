@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dasbor Verifikator Akademisi Eksternal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Public Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 min-h-screen flex">
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed h-full bg-white dark:bg-background-dark z-20">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-icons-outlined">verified</span>
+</div>
+<div>
+<h1 class="font-bold text-lg leading-tight">Verifikator KKP</h1>
+<p class="text-xs text-slate-500 uppercase tracking-wider">Portal Ahli</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary border border-primary/20" href="#">
+<span class="material-icons-outlined text-xl">dashboard</span>
+<span class="font-medium">Dasbor</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons-outlined text-xl">assignment</span>
+<span class="font-medium">Peninjauan Aktif</span>
+<span class="ml-auto text-xs bg-primary text-white px-2 py-0.5 rounded-full">4</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons-outlined text-xl">library_books</span>
+<span class="font-medium">Standar KNMP</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons-outlined text-xl">history</span>
+<span class="font-medium">Arsip</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2">
+<img alt="Profil" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCphx30A3L1sUTa8tQT1NCXe79etplW9ifS8lnJf27wsDfGIDZe1LfkHvFB7bpZp1oNWjkaaWMIvxsLM3G3TAafVxE6DLFOw-pC-zjR9A8_BfyVfnLeBJUk99suyBiCFnwC-Elb27LrC-efFDO-0JaOBOTltigLxoErIsdxjInRtN2NMIBuxoV4punxFLXaRusxL2O1y6Naavalqs56i6RN5Kj0cqd3h4w93R4oKrUkFYEQqWC3xVLcsf_cpHCmwTaHR2XfEaXOhQ"/>
+<div class="overflow-hidden">
+<p class="text-sm font-semibold truncate">Dr. Aris Sudarsono</p>
+<p class="text-xs text-slate-500 truncate">Oseanografer Senior</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-8 flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-bold">Ruang Kerja Verifikasi Ilmiah</h2>
+<span class="px-2 py-1 text-xs font-medium bg-emerald-100 text-emerald-700 rounded-lg dark:bg-emerald-900/30 dark:text-emerald-400">Sistem Online</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-icons-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-icons-outlined">settings</span>
+</button>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-sm text-slate-500 mb-1">Total Diverifikasi</p>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-bold">124</span>
+<span class="text-emerald-500 text-sm font-medium flex items-center"><span class="material-icons-outlined text-sm">trending_up</span> +12%</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-sm text-slate-500 mb-1">Skor Dampak Rata-rata</p>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-bold text-primary">8.4</span>
+<span class="text-slate-400 text-xs">/ 10.0</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-primary">
+<p class="text-sm text-slate-500 mb-1">Menunggu Peninjauan</p>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-bold">04</span>
+<span class="text-amber-500 text-sm font-medium">Perlu Tindakan</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-sm text-slate-500 mb-1">Waktu Peninjauan Rata-rata</p>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-bold">4.2</span>
+<span class="text-slate-400 text-xs font-medium italic">hari</span>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex justify-between items-center">
+<div>
+<h3 class="font-bold text-lg">Evaluasi Aktif: Studi Restorasi Terumbu Karang</h3>
+<p class="text-sm text-slate-500">ID Proposal: #KKP-2024-0089 | Wilayah: Raja Ampat</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-sm font-semibold border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Simpan Draf</button>
+<button class="px-4 py-2 text-sm font-semibold bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">Kirim Peninjauan Akhir</button>
+</div>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-6">
+<h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 border-b border-slate-100 dark:border-slate-800 pb-2">Metrik Kuantitatif</h4>
+<div class="space-y-4">
+<div class="group">
+<div class="flex justify-between items-center mb-2">
+<label class="text-sm font-semibold">Skor Dampak Lingkungan</label>
+<span class="text-xs font-bold text-primary px-2 py-0.5 bg-primary/10 rounded">8.5 / 10.0</span>
+</div>
+<input class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-primary" type="range" value="85"/>
+</div>
+<div class="group">
+<div class="flex justify-between items-center mb-2">
+<label class="text-sm font-semibold">Keselarasan Perikanan Berkelanjutan</label>
+<span class="text-xs font-bold text-emerald-600 px-2 py-0.5 bg-emerald-100 rounded">Tinggi</span>
+</div>
+<input class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500" type="range" value="92"/>
+</div>
+<div class="group">
+<div class="flex justify-between items-center mb-2">
+<label class="text-sm font-semibold">Ketelitian Metodologi</label>
+<span class="text-xs font-bold text-amber-600 px-2 py-0.5 bg-amber-100 rounded">Moderat</span>
+</div>
+<input class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-500" type="range" value="65"/>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+<h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 pb-4">Daftar Periksa Ilmiah</h4>
+<div class="grid grid-cols-2 gap-3">
+<label class="flex items-center gap-3 p-3 border border-slate-100 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/30 cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-xs font-medium">Kepatuhan Biodiversitas</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-slate-100 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/30 cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-xs font-medium">Analisis Dampak Bentik</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-slate-100 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/30 cursor-pointer">
+<input class="rounded text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-xs font-medium">Logika Karbon Biru</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-slate-100 dark:border-slate-800 rounded-lg bg-slate-50 dark:bg-slate-800/30 cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+<span class="text-xs font-medium">Kerangka Kerja Sejawat</span>
+</label>
+</div>
+</div>
+</div>
+<div class="flex flex-col">
+<h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 border-b border-slate-100 dark:border-slate-800 pb-2 mb-4">Umpan Balik Kualitatif</h4>
+<div class="flex-1 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-200 dark:border-slate-700 flex flex-col">
+<div class="p-2 border-b border-slate-200 dark:border-slate-700 flex gap-1">
+<button class="p-1.5 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors"><span class="material-icons-outlined text-sm">format_bold</span></button>
+<button class="p-1.5 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors"><span class="material-icons-outlined text-sm">format_italic</span></button>
+<button class="p-1.5 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors"><span class="material-icons-outlined text-sm">format_list_bulleted</span></button>
+<div class="w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<button class="p-1.5 hover:bg-white dark:hover:bg-slate-700 rounded transition-colors"><span class="material-icons-outlined text-sm">link</span></button>
+</div>
+<textarea class="flex-1 p-4 bg-transparent border-none focus:ring-0 text-sm leading-relaxed custom-scrollbar" placeholder="Masukkan komentar ilmiah rinci dan pembenaran untuk skor di atas..."></textarea>
+<div class="p-2 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 text-[10px] text-slate-400 flex justify-between rounded-b-lg">
+<span>Tersimpan otomatis 2 menit yang lalu</span>
+<span>Kata: 124</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<h3 class="font-bold text-lg">Antrean Tugas Anda</h3>
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-500">Urutkan:</span>
+<select class="text-xs font-medium bg-transparent border-none p-0 focus:ring-0">
+<option>Prioritas (Tinggi ke Rendah)</option>
+<option>Batas Waktu</option>
+<option>Status</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-[11px] uppercase tracking-wider text-slate-500 font-bold border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-3">Judul Proposal</th>
+<th class="px-6 py-3">Peneliti Utama</th>
+<th class="px-6 py-3">Batas Waktu</th>
+<th class="px-6 py-3">Prioritas</th>
+<th class="px-6 py-3 text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">Analisis Sekuestrasi Karbon Mangrove</p>
+<p class="text-[11px] text-slate-400">Lingkungan &amp; Konservasi</p>
+</td>
+<td class="px-6 py-4 text-sm">Dr. Sarah Khalil</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-sm">
+<span class="material-icons-outlined text-sm text-red-500">event</span>
+<span>14 Okt 2024</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">MENDESAK</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold text-sm hover:underline">Lihat Berkas</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">Pelacakan Migrasi Tuna Berkelanjutan</p>
+<p class="text-[11px] text-slate-400">Perikanan Berkelanjutan</p>
+</td>
+<td class="px-6 py-4 text-sm">Prof. Henry Lim</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-sm text-slate-500">
+<span class="material-icons-outlined text-sm">event</span>
+<span>22 Okt 2024</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">SEDANG</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold text-sm hover:underline">Lihat Berkas</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-semibold">Studi Dampak Mineral Zona Bentik</p>
+<p class="text-[11px] text-slate-400">Industri &amp; Pertambangan</p>
+</td>
+<td class="px-6 py-4 text-sm">Dr. Marcus Webb</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-sm text-slate-500">
+<span class="material-icons-outlined text-sm">event</span>
+<span>05 Nov 2024</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-400">RENDAH</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold text-sm hover:underline">Lihat Berkas</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col max-h-[600px]">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800">
+<h3 class="font-bold text-lg mb-4">Repositori Standar KNMP</h3>
+<div class="relative">
+<span class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="Cari standar teknis..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
+<div>
+<h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Zona Konservasi (C-01)</h4>
+<div class="space-y-1">
+<button class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-left transition-colors group border border-transparent hover:border-slate-100 dark:hover:border-slate-700">
+<span class="material-icons-outlined text-primary group-hover:scale-110 transition-transform">picture_as_pdf</span>
+<div>
+<p class="text-xs font-semibold">Aturan Jarak Perlindungan Karang (2024.v2)</p>
+<p class="text-[10px] text-slate-500">Diperbarui: 2 hari yang lalu</p>
+</div>
+</button>
+<button class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-left transition-colors group border border-transparent hover:border-slate-100 dark:hover:border-slate-700">
+<span class="material-icons-outlined text-primary group-hover:scale-110 transition-transform">picture_as_pdf</span>
+<div>
+<p class="text-xs font-semibold">Aturan Zona Konservasi Laut</p>
+<p class="text-[10px] text-slate-500">Terakhir diakses: Hari ini</p>
+</div>
+</button>
+</div>
+</div>
+<div class="pt-2">
+<h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Aktivitas Ekonomi (E-05)</h4>
+<div class="space-y-1">
+<button class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-left transition-colors group">
+<span class="material-icons-outlined text-primary">picture_as_pdf</span>
+<div>
+<p class="text-xs font-semibold">Regulasi Kedalaman Nelayan Tradisional</p>
+<p class="text-[10px] text-slate-500">Ver 1.4-beta</p>
+</div>
+</button>
+<button class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-left transition-colors group">
+<span class="material-icons-outlined text-primary">picture_as_pdf</span>
+<div>
+<p class="text-xs font-semibold">Kerangka Kerja Zonasi Akuakultur</p>
+<p class="text-[10px] text-slate-500">Standar Resmi</p>
+</div>
+</button>
+</div>
+</div>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800">
+<button class="w-full flex items-center justify-center gap-2 py-2 text-xs font-bold text-primary hover:bg-primary/5 rounded-lg transition-colors uppercase tracking-wider">
+<span class="material-icons-outlined text-sm">open_in_new</span>
+                            Portal Dokumentasi Lengkap
+                        </button>
+</div>
+</section>
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="p-4 border-b border-slate-200 dark:border-slate-800">
+<h3 class="font-bold text-sm">Konteks Verifikasi Spasial</h3>
+</div>
+<div class="aspect-video relative bg-slate-100 dark:bg-slate-800">
+<img alt="Peta geospasial wilayah pesisir Indonesia" class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnUVLVmufz3IaTML6_9H-bme0rhhtxmRYtsINuoZj2qGbljnhL6R3X7zVGRYT-kiLJdjrq0Csm-gwIiQo6D0zBOT-m4TDgzu4qOQU5tWusSKQ7JzCkD6Y8gHy37x_iRUYN7WQyVmvPfp9mU28YjuRWjc1T3YK0E9d4FazrBay7wyCG9rA8fbokdRJotlX6rTOI6-hyqJvAu2Ajnhj218Mx3B8io8XHR_eY-uyEdIT5iX7Uo8x9QsGkzqSh6QTHgsLU7mrslEyQAA"/>
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center">
+<div class="w-8 h-8 rounded-full bg-primary/80 flex items-center justify-center text-white animate-pulse">
+<span class="material-icons-outlined text-sm">location_on</span>
+</div>
+</div>
+<div class="absolute bottom-3 left-3 bg-white/90 dark:bg-slate-900/90 p-2 rounded text-[10px] font-bold shadow-sm backdrop-blur">
+                            ID Situs: RA-9932 (Area Konservasi)
+                        </div>
+</div>
+<div class="p-4 grid grid-cols-2 gap-4">
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold">Wilayah</p>
+<p class="text-xs font-semibold">Papua Barat, ID</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-500 uppercase font-bold">Ekotipe</p>
+<p class="text-xs font-semibold">Platform Terumbu Karang</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dasbor Manajemen Kelompok Nelayan - KKP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "neutral-light": "#e2e8f0",
+                        "neutral-dark": "#1e293b",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex text-sm">
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-primary/10 hidden lg:flex flex-col sticky top-0 h-screen">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-icons">anchor</span>
+</div>
+<div>
+<h1 class="font-bold text-lg leading-tight tracking-tight">KUB Bahari</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Ketua Kelompok</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-primary bg-primary/10 rounded-lg font-medium" href="#">
+<span class="material-icons text-[20px]">dashboard</span>
+<span>Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons text-[20px]">description</span>
+<span>Proposal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons text-[20px]">group</span>
+<span>Anggota</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons text-[20px]">military_tech</span>
+<span>Pencapaian</span>
+</a>
+<div class="pt-4 pb-2 px-4 uppercase text-[10px] font-bold tracking-widest text-slate-400">Dukungan Pemerintah</div>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons text-[20px]">newspaper</span>
+<span>Berita KKP</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-100 dark:border-slate-800">
+<div class="bg-primary/5 rounded-xl p-4">
+<p class="text-xs font-semibold text-primary mb-2">Bantuan Aktif</p>
+<div class="h-2 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+<p class="text-[10px] mt-2 text-slate-500">75% Target Kelompok Tercapai</p>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-primary/10 flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<span class="material-icons lg:hidden text-slate-600">menu</span>
+<h2 class="text-xl font-bold dark:text-white">Panel Manajemen Kelompok Nelayan</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer">
+<img alt="Foto profil ketua kelompok" class="w-9 h-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkswtmx-RfOy5BCdKA0svIFwFG71IwYjwOT8JzxLtz5979m2pxixn3m1RrPSdk0ZJSrbxkNKbxYe3VOYURrDdL5DalygUw4ZaDK9_g-fWHIEo-VWyJhmj5oygkqJhsa4j6zk1wXUxayaTWVtxKoNBhVbmz8mo1cWX43eZAX4lyZXvMf4JTklyfvdcXVxy5uJf-vnqO-x4kXcxiCjaGPwhY_6KZAus2eBQrQxU2LCUQonssGs4I1QgEtYW-kI6urZ1NbqRJVLt2vg"/>
+<span class="hidden md:block font-medium text-sm">Andi Wijaya</span>
+<span class="material-icons text-slate-400 text-sm">expand_more</span>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 space-y-8">
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+<div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/10 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-50 dark:bg-blue-900/30 text-blue-600 rounded-lg">
+<span class="material-icons">send</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Tahap Awal</span>
+</div>
+<p class="text-3xl font-bold dark:text-white">04</p>
+<p class="text-sm text-slate-500 mt-1">Proposal Diajukan</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/10 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-amber-50 dark:bg-amber-900/30 text-amber-600 rounded-lg">
+<span class="material-icons">verified_user</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Penelaahan</span>
+</div>
+<p class="text-3xl font-bold dark:text-white">02</p>
+<p class="text-sm text-slate-500 mt-1">Dalam Verifikasi</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/10 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 rounded-lg">
+<span class="material-icons">payments</span>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Disetujui</span>
+</div>
+<p class="text-3xl font-bold dark:text-white">06</p>
+<p class="text-sm text-slate-500 mt-1">Bantuan Cair</p>
+</div>
+</div>
+<div class="bg-primary p-6 rounded-xl shadow-lg shadow-primary/20 flex flex-col justify-between text-white relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-bold text-lg mb-2">Ajukan Fasilitas?</h3>
+<p class="text-white/80 text-sm leading-relaxed mb-6">Buat permohonan sarana prasarana baru untuk kelompok Anda.</p>
+</div>
+<button class="relative z-10 bg-white text-primary font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors w-full">
+<span class="material-icons text-[20px]">add_circle</span>
+                    Buat Proposal Baru
+                </button>
+<span class="material-icons absolute -bottom-4 -right-4 text-white/10 text-[120px] select-none">anchor</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-primary/10 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<h3 class="font-bold text-lg flex items-center gap-2">
+<span class="material-icons text-primary">group</span>
+                            Status Anggota (KUSUKA)
+                        </h3>
+<button class="text-sm text-primary font-medium hover:underline">Lihat Semua</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50 text-[11px] uppercase tracking-wider font-bold text-slate-500">
+<tr>
+<th class="px-6 py-4">Nama Anggota</th>
+<th class="px-6 py-4">ID KUSUKA</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 font-bold text-xs">RJ</div>
+<span class="font-medium">Rusli Jafar</span>
+</td>
+<td class="px-6 py-4 font-mono text-slate-500 text-xs">320129034820002</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 text-[11px] font-bold rounded uppercase">Aktif</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:text-primary"><span class="material-icons text-lg">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 font-bold text-xs">SM</div>
+<span class="font-medium">Samsul Ma'arif</span>
+</td>
+<td class="px-6 py-4 font-mono text-slate-500 text-xs">320129031120005</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 text-[11px] font-bold rounded uppercase">Aktif</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:text-primary"><span class="material-icons text-lg">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 font-bold text-xs">BS</div>
+<span class="font-medium">Bambang Susanto</span>
+</td>
+<td class="px-6 py-4 font-mono text-slate-500 text-xs">320129038220001</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 text-[11px] font-bold rounded uppercase">Validasi</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:text-primary"><span class="material-icons text-lg">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 font-bold text-xs">MH</div>
+<span class="font-medium">Muchlis Hadi</span>
+</td>
+<td class="px-6 py-4 font-mono text-slate-500 text-xs">320129034420009</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 text-[11px] font-bold rounded uppercase">Aktif</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:text-primary"><span class="material-icons text-lg">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-primary/10 shadow-sm p-6">
+<h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+<span class="material-icons text-amber-500">stars</span>
+                        Riwayat Bantuan &amp; Pencapaian
+                    </h3>
+<div class="relative space-y-6 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-100 dark:before:bg-slate-800">
+<div class="relative pl-8">
+<span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center scale-75">
+<span class="material-icons text-xs">check</span>
+</span>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-bold text-sm">Bantuan Mesin Kapal 15 PK</h4>
+<p class="text-xs text-slate-500">Diterima oleh 4 Anggota Kelompok</p>
+</div>
+<span class="text-[10px] font-bold bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">AGUSTUS 2023</span>
+</div>
+</div>
+<div class="relative pl-8">
+<span class="absolute left-0 top-1 w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center scale-75">
+<span class="material-icons text-xs">check</span>
+</span>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-bold text-sm">Bantuan Alat Tangkap Ramah Lingkungan</h4>
+<p class="text-xs text-slate-500">Distribusi Kolektif Tahap II</p>
+</div>
+<span class="text-[10px] font-bold bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">MARET 2023</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-primary/10 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<h3 class="font-bold text-lg leading-tight">Berita KKP</h3>
+<span class="material-icons text-slate-300">rss_feed</span>
+</div>
+<div class="p-4 space-y-4">
+<div class="group cursor-pointer">
+<div class="aspect-video rounded-lg overflow-hidden mb-3">
+<img alt="Kapal nelayan resmi dengan bendera Indonesia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoi_7ADfwQFVGs7rqa1cI67mptfPkIlLMD7co3DCdtySlYrfxiVDkZ4y8jlEQVmNwcWVGzZHCtuJh6pZ9sGzi21RzNxn4kdBBJpILVyAWuy4Hkw973R1B5qGXRtDDA3ckpZwEHi0BNUEr8gg3SKUvsfj1rin04X6Gz6Sq3o4dXookxxwCQJ81uRkzIXBwJUJZLKj5k2ESvfWz515hqByvNY3Y4KJmt9gE7DPH8B9wZxmZp2fZ_XGRAy-4Jzid5KIOZn1UBy_KJ0Q"/>
+</div>
+<p class="text-[10px] font-bold text-primary uppercase mb-1">Pengumuman</p>
+<h4 class="font-bold text-sm leading-snug group-hover:text-primary transition-colors">Program Subsidi BBM Nelayan Skala Kecil 2024 Dibuka</h4>
+<p class="text-xs text-slate-500 mt-2 line-clamp-2">KKP mengumumkan skema baru untuk penyaluran subsidi BBM khusus bagi nelayan KUB melalui aplikasi terintegrasi.</p>
+<p class="text-[10px] text-slate-400 mt-2 italic">2 jam yang lalu</p>
+</div>
+<hr class="border-slate-100 dark:border-slate-800"/>
+<div class="group cursor-pointer flex gap-4">
+<div class="flex-1">
+<h4 class="font-bold text-xs leading-snug group-hover:text-primary transition-colors line-clamp-2">Sosialisasi Sertifikat HACCP untuk Produk Olahan Kelompok</h4>
+<p class="text-[10px] text-slate-400 mt-1">Kemarin</p>
+</div>
+<img alt="Pemeriksaan kualitas produk olahan laut" class="w-16 h-16 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYwiJyDh6v-QlZv27DHXs_8bagULxgYLTDEfOS1TDvcSpDKvWk0RCEAcVUQAkCP-SiD9y4-mky6da8eY0jy3cThqo-6f99Jjg-eUCuqEBNa__D_w99o6VLtLEJwAw0ruZAWMyjZYaGLCOfCecbkofU886DIeLkEWHaZA9baxJtgBv9nsF8lBMmvG85oPWHZm8hyVN-WcCxEwAi5Gz9DGy3aQJnlx40Tu7bGazdxgOCDs30bnbvbh9OD4Tgg2MP8ONW04HGDrVNZw"/>
+</div>
+<button class="w-full py-2 text-xs font-bold text-slate-500 hover:text-primary bg-slate-50 dark:bg-slate-800/50 rounded-lg transition-colors">
+                            Baca Berita Lainnya
+                        </button>
+</div>
+</div>
+<div class="bg-slate-900 text-white rounded-xl p-6 relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
+<span class="material-icons text-sm">headset_mic</span>
+</div>
+<h4 class="font-bold text-sm">Pusat Bantuan</h4>
+</div>
+<p class="text-xs text-slate-400 leading-relaxed mb-4">Butuh panduan pengisian proposal atau mengalami kendala data anggota?</p>
+<a class="inline-flex items-center gap-2 text-xs font-bold text-primary hover:text-white transition-colors" href="#">
+                            Hubungi Penyuluh Lapangan
+                            <span class="material-icons text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent pointer-events-none"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+</body></html>

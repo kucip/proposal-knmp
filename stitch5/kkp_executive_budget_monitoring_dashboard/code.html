@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dasbor Eksekutif Pemantauan Anggaran KKP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-100 min-h-screen">
+<nav class="sticky top-0 z-50 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-primary p-2 rounded-lg">
+<span class="material-icons text-white">account_balance_wallet</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight">Eksekutif KKP</h1>
+<p class="text-xs text-slate-500 font-medium uppercase tracking-wider">Sistem Pemantauan Anggaran</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+<span class="material-icons text-slate-400 text-sm mr-2">calendar_today</span>
+<select class="bg-transparent border-none text-sm font-semibold focus:ring-0 cursor-pointer">
+<option>Tahun Anggaran 2024</option>
+<option>Tahun Anggaran 2023</option>
+</select>
+</div>
+<div class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-700 pl-6">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold">Admin Eksekutif</p>
+<p class="text-xs text-slate-500">Kementerian Kelautan dan Perikanan</p>
+</div>
+<div class="h-10 w-10 rounded-full bg-primary/10 border-2 border-primary/20 flex items-center justify-center">
+<span class="material-icons text-primary">person</span>
+</div>
+</div>
+</div>
+</nav>
+<main class="p-6 max-w-[1600px] mx-auto space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold">Dasbor Eksekutif Pemantauan Anggaran: Ringkasan Keuangan</h2>
+<p class="text-slate-500">Pemantauan real-time distribusi dan penyerapan anggaran kementerian</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg font-semibold text-sm hover:bg-slate-50 transition-colors">
+<span class="material-icons text-sm">filter_list</span>
+                Filter
+            </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-semibold text-sm hover:bg-primary/90 transition-colors shadow-sm shadow-primary/20">
+<span class="material-icons text-sm">file_download</span>
+                Ekspor PDF
+            </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Total Anggaran Dialokasikan</p>
+<h3 class="text-2xl font-bold mt-1">IDR 12,45T</h3>
+</div>
+<div class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg">
+<span class="material-icons text-slate-400">payments</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-xs font-bold text-emerald-500 flex items-center bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full">
+<span class="material-icons text-xs">trending_up</span> 4,2%
+                </span>
+<span class="text-xs text-slate-400">vs tahun lalu</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm border-l-4 border-l-primary">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Total Terealisasi</p>
+<h3 class="text-2xl font-bold mt-1 text-primary">IDR 8,12T</h3>
+</div>
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-icons text-primary">check_circle</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-xs font-bold text-emerald-500 flex items-center bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full">
+<span class="material-icons text-xs">trending_up</span> 65,2%
+                </span>
+<span class="text-xs text-slate-400">laju penyerapan</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Sisa Saldo</p>
+<h3 class="text-2xl font-bold mt-1">IDR 4,33T</h3>
+</div>
+<div class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg">
+<span class="material-icons text-slate-400">pending_actions</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-xs font-bold text-amber-500 flex items-center bg-amber-50 dark:bg-amber-500/10 px-2 py-0.5 rounded-full">
+<span class="material-icons text-xs">schedule</span> Target Q4
+                </span>
+<span class="text-xs text-slate-400">tersisa</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-sm font-medium text-slate-500">Efisiensi Keseluruhan</p>
+<h3 class="text-2xl font-bold mt-1">94,8%</h3>
+</div>
+<div class="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg">
+<span class="material-icons text-slate-400">speed</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-xs font-bold text-emerald-500 flex items-center bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-full">
+<span class="material-icons text-xs">verified</span> Sangat Baik
+                </span>
+<span class="text-xs text-slate-400">tolok ukur</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+<div>
+<h3 class="text-lg font-bold">Kemajuan Penyerapan Anggaran Nasional</h3>
+<p class="text-sm text-slate-500">Perbandingan kemajuan saat ini vs. target tahunan (Des 2024)</p>
+</div>
+<div class="text-right">
+<span class="text-3xl font-black text-primary">65,2%</span>
+<span class="text-slate-400 font-medium ml-2">Terealisasi</span>
+</div>
+</div>
+<div class="relative w-full h-4 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full transition-all duration-1000" style="width: 65.2%;"></div>
+<div class="absolute top-0 left-[75%] h-full w-0.5 bg-slate-300 dark:bg-slate-600 z-10"></div>
+</div>
+<div class="flex justify-between mt-2 text-xs font-semibold text-slate-400">
+<span>0% Mulai</span>
+<span class="text-slate-500">Q1</span>
+<span class="text-slate-500">Q2</span>
+<span class="text-primary font-bold">Saat Ini</span>
+<span class="text-slate-600">Target Q3 (75%)</span>
+<span>Target 100%</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<div>
+<h3 class="text-lg font-bold">Intensitas Pengeluaran Regional</h3>
+<p class="text-sm text-slate-500">Distribusi berdasarkan Provinsi &amp; Kantor Wilayah</p>
+</div>
+<div class="flex items-center gap-2 text-xs">
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 rounded-sm bg-primary/20"></span> &lt; Rendah
+                    </div>
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 rounded-sm bg-primary/60"></span> Sedang
+                    </div>
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 rounded-sm bg-primary"></span> Tinggi &gt;
+                    </div>
+</div>
+</div>
+<div class="p-6 flex-grow relative min-h-[400px] flex items-center justify-center bg-slate-50/50 dark:bg-slate-800/20">
+<img alt="Indonesia Map Placeholder" class="opacity-20 grayscale brightness-50 absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC-HVylVbWW9MIxmXgPovnTjkVXrmKjEWxHLJt6tydH24a_ATLEgfqgUvZQMENGmlqORyA0wMSi3wYTZmhP8qJtKAiw4OrMYqZff6CoElkG5sn9p6IyC_4lcegCDAhE6kJtt17WckjK0G6CwxN-IGF0qm1NeH86SQcByG4suXBR8NqpAR4GfHMXQAuF3IWl4wh42neiUsrhpQ7HKqM4Zkqd4OdyrZm-8GVu9yTUH_2HaA_mkhsUXfUtUOga5_7GcRzRUWTXrL4Cg"/>
+<div class="relative z-10 w-full max-w-lg aspect-video flex items-center justify-center border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm">
+<div class="text-center p-8">
+<span class="material-icons text-4xl text-primary mb-3">map</span>
+<p class="font-bold text-slate-800 dark:text-slate-200">Visualisasi Peta Interaktif</p>
+<p class="text-sm text-slate-500">Heatmap menunjukkan Sulawesi Utara dan Jawa sebagai daerah dengan intensitas tinggi</p>
+<div class="mt-4 flex flex-wrap justify-center gap-2">
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full">Jakarta: 89%</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full">Surabaya: 76%</span>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full">Bitung: 92%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800">
+<h3 class="text-lg font-bold">Penyerapan Berdasarkan Jenis Proyek</h3>
+<p class="text-sm text-slate-500">Perbandingan anggaran Terencana vs. Terealisasi per kategori</p>
+</div>
+<div class="p-6 space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-semibold">Gudang Beku</span>
+<span class="text-slate-500 font-medium">IDR 2,4T / 3,1T</span>
+</div>
+<div class="h-8 w-full bg-slate-100 dark:bg-slate-800 rounded overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 77%"></div>
+<div class="h-full bg-primary/20" style="width: 23%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-semibold">Infrastruktur Dermaga</span>
+<span class="text-slate-500 font-medium">IDR 1,8T / 4,2T</span>
+</div>
+<div class="h-8 w-full bg-slate-100 dark:bg-slate-800 rounded overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 42%"></div>
+<div class="h-full bg-primary/20" style="width: 58%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-semibold">Konservasi Laut</span>
+<span class="text-slate-500 font-medium">IDR 2,1T / 2,5T</span>
+</div>
+<div class="h-8 w-full bg-slate-100 dark:bg-slate-800 rounded overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 84%"></div>
+<div class="h-full bg-primary/20" style="width: 16%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-semibold">Program Pembenihan Ikan</span>
+<span class="text-slate-500 font-medium">IDR 1,2T / 1,5T</span>
+</div>
+<div class="h-8 w-full bg-slate-100 dark:bg-slate-800 rounded overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 80%"></div>
+<div class="h-full bg-primary/20" style="width: 20%"></div>
+</div>
+</div>
+<div class="pt-4 flex items-center gap-4 text-xs font-medium border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-1">
+<div class="w-3 h-3 rounded-sm bg-primary"></div> Anggaran Terealisasi
+                    </div>
+<div class="flex items-center gap-1">
+<div class="w-3 h-3 rounded-sm bg-primary/20"></div> Sisa Anggaran
+                    </div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+<h3 class="text-lg font-bold">Unit Kinerja Terbaik</h3>
+<button class="text-primary text-sm font-bold hover:underline">Lihat Semua Unit</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 text-xs font-bold uppercase tracking-wider">
+<th class="px-6 py-4">Nama Unit</th>
+<th class="px-6 py-4 text-right">Alokasi (IDR)</th>
+<th class="px-6 py-4 text-right">Realisasi (IDR)</th>
+<th class="px-6 py-4 text-center">Laju Penyerapan</th>
+<th class="px-6 py-4 text-right">Aktivitas Terakhir</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">BP</div>
+<span class="font-semibold text-sm">Balai Perikanan Bitung</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-right font-medium">850,0M</td>
+<td class="px-6 py-4 text-sm text-right font-bold text-emerald-600">782,5M</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 px-3 py-1 rounded-full text-xs font-bold">92,06%</span>
+</td>
+<td class="px-6 py-4 text-sm text-right text-slate-400">2 menit lalu</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">DJ</div>
+<span class="font-semibold text-sm">Ditjen PT Perikanan Tangkap</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-right font-medium">1,2T</td>
+<td class="px-6 py-4 text-sm text-right font-bold text-emerald-600">1,05T</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 px-3 py-1 rounded-full text-xs font-bold">87,50%</span>
+</td>
+<td class="px-6 py-4 text-sm text-right text-slate-400">1 jam lalu</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">PD</div>
+<span class="font-semibold text-sm">Pusat Data dan Informasi</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-right font-medium">420,0M</td>
+<td class="px-6 py-4 text-sm text-right font-bold text-emerald-600">350,7M</td>
+<td class="px-6 py-4 text-center">
+<span class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 px-3 py-1 rounded-full text-xs font-bold">83,50%</span>
+</td>
+<td class="px-6 py-4 text-sm text-right text-slate-400">Kemarin</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<footer class="mt-12 p-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+<div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-4 opacity-60">
+<span class="material-icons text-xl">verified_user</span>
+<span class="text-xs font-semibold uppercase tracking-widest">KKP Republik Indonesia • 2024</span>
+</div>
+<div class="flex gap-6 text-xs font-bold text-slate-500 uppercase tracking-widest">
+<a class="hover:text-primary" href="#">Status Sistem</a>
+<a class="hover:text-primary" href="#">Protokol Keamanan</a>
+<a class="hover:text-primary" href="#">Pusat Bantuan</a>
+</div>
+</div>
+</footer>
+
+</body></html>

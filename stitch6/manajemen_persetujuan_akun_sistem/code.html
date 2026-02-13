@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen Persetujuan Akun Sistem | KKP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 min-h-screen">
+<!-- Sidebar Navigation (Simplified for Desktop View) -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden lg:block z-30">
+<div class="p-6 flex items-center space-x-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons text-white">account_balance</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-primary">KKP Admin</span>
+</div>
+<nav class="mt-6 px-4 space-y-2">
+<a class="flex items-center space-x-3 p-3 rounded-lg text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 p-3 rounded-lg bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-icons">how_to_reg</span>
+<span class="font-medium">Persetujuan Akun</span>
+</a>
+<a class="flex items-center space-x-3 p-3 rounded-lg text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons">group</span>
+<span class="font-medium">Daftar Pengguna</span>
+</a>
+<a class="flex items-center space-x-3 p-3 rounded-lg text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons">description</span>
+<span class="font-medium">Laporan</span>
+</a>
+<div class="pt-10 border-t border-slate-100 dark:border-slate-800">
+<a class="flex items-center space-x-3 p-3 rounded-lg text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons">settings</span>
+<span class="font-medium">Pengaturan</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 p-8">
+<!-- Header -->
+<header class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<nav class="flex text-sm text-slate-500 mb-2">
+<span class="hover:text-primary cursor-pointer">Dashboard</span>
+<span class="mx-2">/</span>
+<span class="text-slate-900 dark:text-white font-medium">Manajemen Akun</span>
+</nav>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white">Persetujuan Akun Baru</h1>
+<p class="text-slate-500 text-sm mt-1">Verifikasi dan kelola pendaftaran pengguna baru di sistem KKP.</p>
+</div>
+<div class="flex items-center space-x-4">
+<button class="flex items-center space-x-2 px-4 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg text-sm font-medium hover:bg-slate-50 transition-all shadow-sm">
+<span class="material-icons text-sm">file_download</span>
+<span>Ekspor Data</span>
+</button>
+</div>
+</header>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="text-slate-500 text-sm font-medium">Total Menunggu</span>
+<div class="w-10 h-10 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center text-yellow-600">
+<span class="material-icons">pending_actions</span>
+</div>
+</div>
+<div class="text-3xl font-bold">124</div>
+<div class="text-xs text-yellow-600 mt-2 flex items-center">
+<span class="material-icons text-xs mr-1">trending_up</span> 12 pendaftaran hari ini
+                </div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="text-slate-500 text-sm font-medium">Disetujui</span>
+<div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600">
+<span class="material-icons">check_circle</span>
+</div>
+</div>
+<div class="text-3xl font-bold">842</div>
+<div class="text-xs text-green-600 mt-2 flex items-center">
+<span class="material-icons text-xs mr-1">check</span> Bulan ini: +56
+                </div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="text-slate-500 text-sm font-medium">Ditolak</span>
+<div class="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600">
+<span class="material-icons">cancel</span>
+</div>
+</div>
+<div class="text-3xl font-bold">31</div>
+<div class="text-xs text-red-600 mt-2 flex items-center">
+<span class="material-icons text-xs mr-1">info</span> -3% dari bulan lalu
+                </div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="text-slate-500 text-sm font-medium">Rata-rata Respon</span>
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-icons">schedule</span>
+</div>
+</div>
+<div class="text-3xl font-bold">4.2j</div>
+<div class="text-xs text-slate-500 mt-2">Waktu verifikasi data</div>
+</div>
+</div>
+<!-- Filter & Table Section -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center space-x-4">
+<div class="relative">
+<span class="material-icons absolute left-3 top-2.5 text-slate-400 text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm w-full md:w-80 focus:ring-2 focus:ring-primary/50 transition-all" placeholder="Cari nama, NIK, atau email..." type="text"/>
+</div>
+<select class="bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm py-2 px-4 focus:ring-2 focus:ring-primary/50 cursor-pointer">
+<option>Semua Tipe</option>
+<option>Kelompok</option>
+<option>Koperasi</option>
+<option>Verifikator</option>
+</select>
+</div>
+<div class="flex items-center space-x-2">
+<span class="text-xs text-slate-500 font-medium mr-2 uppercase tracking-wider">Urutkan:</span>
+<button class="px-3 py-1.5 bg-slate-50 dark:bg-slate-800 text-xs font-semibold rounded-lg hover:bg-slate-100">Terbaru</button>
+<button class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-primary">Terlama</button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<tr>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Identitas Pengguna</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Tipe</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-center">Legalitas</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Tgl Daftar</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 (Pending) -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">BP</div>
+<div>
+<div class="text-sm font-semibold text-slate-900 dark:text-white">Budhi Pratama</div>
+<div class="text-xs text-slate-500">budhi.pratama@mail.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+                                    Koperasi
+                                </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:text-blue-700 transition-colors inline-flex items-center space-x-1">
+<span class="material-icons text-base">visibility</span>
+<span class="text-xs font-semibold">Pratinjau</span>
+</button>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">12 Okt 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500 mr-1.5"></span>
+                                    Menunggu
+                                </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-end space-x-2">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-green-500 hover:bg-green-600 text-white transition-all" title="Setujui">
+<span class="material-icons text-sm">check</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-orange-500 hover:bg-orange-600 text-white transition-all" title="Minta Perbaikan">
+<span class="material-icons text-sm">edit_note</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-red-500 hover:bg-red-600 text-white transition-all" title="Tolak">
+<span class="material-icons text-sm">close</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 (Pending) -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold text-xs">KN</div>
+<div>
+<div class="text-sm font-semibold text-slate-900 dark:text-white">Kelompok Nelayan Jaya</div>
+<div class="text-xs text-slate-500">jaya.nelayan@info.org</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300">
+                                    Kelompok
+                                </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:text-blue-700 transition-colors inline-flex items-center space-x-1">
+<span class="material-icons text-base">visibility</span>
+<span class="text-xs font-semibold">Pratinjau</span>
+</button>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">11 Okt 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500 mr-1.5"></span>
+                                    Menunggu
+                                </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-end space-x-2">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-green-500 hover:bg-green-600 text-white transition-all" title="Setujui">
+<span class="material-icons text-sm">check</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-orange-500 hover:bg-orange-600 text-white transition-all" title="Minta Perbaikan">
+<span class="material-icons text-sm">edit_note</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-red-500 hover:bg-red-600 text-white transition-all" title="Tolak">
+<span class="material-icons text-sm">close</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 (Approved - for context) -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors opacity-70">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-9 h-9 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 font-bold text-xs">AS</div>
+<div>
+<div class="text-sm font-semibold text-slate-900 dark:text-white">Adi Saputra</div>
+<div class="text-xs text-slate-500">adi.v@kkp.go.id</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300">
+                                    Verifikator
+                                </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-slate-400 cursor-default inline-flex items-center space-x-1">
+<span class="material-icons text-base">verified</span>
+<span class="text-xs font-semibold">Tervalidasi</span>
+</button>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">10 Okt 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
+                                    Aktif
+                                </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-end">
+<button class="text-slate-400 hover:text-slate-600 p-2">
+<span class="material-icons text-lg">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 (Rejected) -->
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-9 h-9 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 font-bold text-xs">SR</div>
+<div>
+<div class="text-sm font-semibold text-slate-900 dark:text-white">Siti Rahma</div>
+<div class="text-xs text-slate-500">rahma@domain.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+                                    Koperasi
+                                </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-primary hover:text-blue-700 transition-colors inline-flex items-center space-x-1">
+<span class="material-icons text-base">visibility</span>
+<span class="text-xs font-semibold">Pratinjau</span>
+</button>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">09 Okt 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500 mr-1.5"></span>
+                                    Ditolak
+                                </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-end">
+<button class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold uppercase rounded hover:bg-slate-200 transition-all text-slate-600">Lihat Alasan</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<span class="text-xs text-slate-500">Menampilkan 1-10 dari 124 data</span>
+<div class="flex items-center space-x-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-primary transition-all">
+<span class="material-icons text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs text-slate-600 transition-all">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs text-slate-600 transition-all">3</button>
+<span class="px-1 text-slate-400">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-xs text-slate-600 transition-all">13</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-400 hover:text-primary transition-all">
+<span class="material-icons text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal: Document Preview (Simulated Sidebar Overlay) -->
+<div class="fixed inset-0 z-50 bg-slate-900/60 flex justify-end transition-opacity overflow-hidden">
+<div class="w-full max-w-2xl bg-white dark:bg-slate-900 h-full shadow-2xl flex flex-col animate-slide-in-right">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<div>
+<h2 class="text-lg font-bold text-slate-900 dark:text-white">Pratinjau Dokumen Legalitas</h2>
+<p class="text-xs text-slate-500">Budhi Pratama - Koperasi Mandiri Sejahtera</p>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-icons">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-6 bg-slate-50 dark:bg-slate-950/50 hide-scrollbar">
+<div class="space-y-6">
+<!-- Document 1 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center space-x-2">
+<span class="material-icons text-primary">description</span>
+<span class="text-sm font-bold">Kartu Tanda Penduduk (KTP)</span>
+</div>
+<span class="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded">VALID</span>
+</div>
+<div class="aspect-video bg-slate-200 dark:bg-slate-800 rounded-lg overflow-hidden relative group">
+<img class="w-full h-full object-cover" data-alt="Official identification card document sample" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD59xLdWXrl0XCSIr-Xv56obj4cWCnwDrtcRqESxY9SPnMYzgvv4JsozUB-R_0QvrWYHmO6DvH6M7PbAYUAZRpJZIxwOROIow77LBYvSrjF4fNwoVsKn2mICbEti94BF8QBYFC5MiHP8FN89s592LBAWG3dEEf8E-G0-OJIkCyWL3lo9oSjvNvebxfNAtGfo0BOLQxg2qyVwjlrx5GoYIP-mPWVP8Nxg-P0MwVQKYPz1WbFHjLEcwRtTcaHXshycGiv-KjSWcxNzQ"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-4 py-2 bg-white rounded-lg text-sm font-bold flex items-center space-x-2">
+<span class="material-icons text-base">zoom_in</span>
+<span>Perbesar</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Document 2 -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center space-x-2">
+<span class="material-icons text-primary">verified_user</span>
+<span class="text-sm font-bold">NIB / Akta Pendirian</span>
+</div>
+<span class="text-[10px] font-bold text-yellow-600 bg-yellow-50 px-2 py-1 rounded">MENUNGGU</span>
+</div>
+<div class="aspect-[3/4] bg-slate-200 dark:bg-slate-800 rounded-lg flex items-center justify-center border-2 border-dashed border-slate-300 dark:border-slate-700">
+<div class="text-center">
+<span class="material-icons text-5xl text-slate-300 dark:text-slate-700 mb-2">picture_as_pdf</span>
+<p class="text-xs text-slate-500 font-medium">akta_koperasi_mandiri.pdf</p>
+<button class="mt-4 px-4 py-2 bg-primary text-white rounded-lg text-xs font-bold transition-all shadow-md shadow-primary/30">Unduh &amp; Lihat</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+<div class="mb-4">
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Catatan Verifikasi (Opsional)</label>
+<textarea class="w-full p-3 bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/50" placeholder="Tulis alasan jika menolak atau meminta perbaikan..." rows="3"></textarea>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<button class="py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-lg text-sm font-bold transition-all">Tolak</button>
+<button class="py-2.5 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-sm font-bold transition-all">Perbaikan</button>
+<button class="py-2.5 bg-primary hover:bg-blue-700 text-white rounded-lg text-sm font-bold transition-all shadow-lg shadow-primary/25">Setujui Akun</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Toast Notification (Absolute positioned for demo) -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex items-center space-x-3 bg-slate-900 text-white px-6 py-3 rounded-xl shadow-2xl border border-white/10 hidden">
+<span class="material-icons text-green-400">check_circle</span>
+<span class="text-sm font-medium">Akun Budhi Pratama berhasil disetujui.</span>
+<button class="ml-4 text-xs font-bold text-primary">UNDO</button>
+</div>
+</body></html>

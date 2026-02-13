@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Masuk - Sistem Terpadu KKP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+        .bg-overlay {
+            background: linear-gradient(rgba(16, 25, 34, 0.4), rgba(16, 25, 34, 0.6));
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex items-center justify-center relative overflow-hidden">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0">
+<img alt="Pemandangan Pesisir Indonesia" class="w-full h-full object-cover" data-alt="Beautiful aerial view of Indonesian coastline and turquoise water" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJj85yAIhdULPm-CR5AdKI23k9d0IKdo7nFjX83omTP3MMtUT12K2cmIKXCtTLW8fd6RT8MUTKJWnk31aZjyxhJTnCxk146pQwM0p8yUIDCNY7C0Ml7vOVv4qbHO8r-298C8AVMO0ocjMw5LAvBnXNP8XOrvVz8EFnKr1iT_lk64Iqhlerv9NL-eKRkijxGsXqWxAw2ooI3n0WGKH2rTjVWVFmz5bm51okrxm-kfY1MxQZ9N_qXMk5mZIK3Gt2_9Njx00b7931iA"/>
+<div class="absolute inset-0 bg-overlay"></div>
+</div>
+<!-- Language Switcher & Support (Top Right) -->
+<div class="absolute top-6 right-6 z-20 flex space-x-4 text-white/90 text-sm">
+<button class="flex items-center hover:text-white transition-colors">
+<span class="material-icons text-sm mr-1">language</span>
+            Bahasa Indonesia
+        </button>
+<button class="flex items-center hover:text-white transition-colors">
+<span class="material-icons text-sm mr-1">help_outline</span>
+            Bantuan
+        </button>
+</div>
+<!-- Login Container -->
+<main class="relative z-10 w-full max-w-md px-6">
+<div class="bg-white/95 dark:bg-background-dark/95 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden border border-white/20">
+<!-- Header Section -->
+<div class="p-8 pb-0 text-center">
+<div class="flex justify-center mb-4">
+<img alt="Logo KKP" class="h-20 w-auto" data-alt="Official logo of KKP Indonesia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5hLULJIhN91VuaL1T92MG5F1VpSSj7qYB-dd8wqfWu7Z-IiSmUjkbp-IlizRmwZhfvjRp6dDhf7VE_ePbMfwUd-_kV3TxsX2SJPU6FMMXp5lF-jiS660Ph3QgzfToDuaKGEWWr8CwRF4LEoh5iB-ywl-iBZ7Ak95R78aVfjMp9E1WPJPa97L9WLdXFkZ2hsk6KqURXrG7-OANLiCIUE8hWjEKo1gaqty1UTWE86MxRYkQOeloR8qH1mnVqPz0fhOqc7ntXIaNDQ"/>
+</div>
+<h1 class="text-2xl font-bold text-slate-800 dark:text-white">Sistem Terpadu KKP</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-2 text-sm leading-relaxed">
+                    Kementerian Kelautan dan Perikanan Republik Indonesia
+                </p>
+</div>
+<!-- Form Section -->
+<div class="p-8">
+<form action="#" class="space-y-5" method="POST">
+<!-- Role Selector -->
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2" for="role">Pilih Peran</label>
+<div class="relative">
+<select class="block w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white py-2.5 pl-3 pr-10 focus:border-primary focus:ring-primary transition-all appearance-none cursor-pointer" id="role" name="role">
+<option value="nelayan">Nelayan / Pembudidaya</option>
+<option value="kelompok">Pengurus Kelompok</option>
+<option value="pejabat">Pejabat KKP</option>
+<option value="verifikator">Verifikator</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+<span class="material-icons text-slate-400">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Email/Username -->
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2" for="username">Nama Pengguna atau Email</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-icons text-slate-400 text-lg">person_outline</span>
+</div>
+<input class="block w-full pl-10 pr-4 py-2.5 rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary focus:ring-primary transition-all" id="username" name="username" placeholder="Masukkan ID atau email" type="text"/>
+</div>
+</div>
+<!-- Password -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300" for="password">Kata Sandi</label>
+<a class="text-xs font-medium text-primary hover:underline transition-all" href="#">Lupa Kata Sandi?</a>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-icons text-slate-400 text-lg">lock_open</span>
+</div>
+<input class="block w-full pl-10 pr-10 py-2.5 rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary focus:ring-primary transition-all" id="password" name="password" placeholder="••••••••" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center" type="button">
+<span class="material-icons text-slate-400 text-lg hover:text-slate-600">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Remember Me (Optional but good UX) -->
+<div class="flex items-center">
+<input class="h-4 w-4 text-primary focus:ring-primary border-slate-300 rounded" id="remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 block text-sm text-slate-600 dark:text-slate-400" for="remember-me">
+                            Ingat saya di perangkat ini
+                        </label>
+</div>
+<!-- Primary Action -->
+<button class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-bold text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all" type="submit">
+                        MASUK KE SISTEM
+                    </button>
+</form>
+<!-- Divider -->
+<div class="mt-8 relative">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-slate-200 dark:border-slate-700"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="px-2 bg-white dark:bg-background-dark text-slate-500">Belum memiliki akun?</span>
+</div>
+</div>
+<!-- Secondary Action -->
+<div class="mt-6">
+<a class="w-full flex justify-center items-center py-3 px-4 border-2 border-primary rounded-lg text-sm font-bold text-primary hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all" href="#">
+                        DAFTAR AKUN BARU
+                    </a>
+</div>
+</div>
+<!-- Card Footer -->
+<div class="bg-slate-50 dark:bg-slate-800/50 p-4 text-center">
+<p class="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                    Sistem Keamanan Terenkripsi SSL
+                </p>
+</div>
+</div>
+<!-- Footer Info -->
+<footer class="mt-8 text-center">
+<p class="text-sm text-white/70">
+                © 2024 Kementerian Kelautan dan Perikanan. <br class="sm:hidden"/> Semua Hak Dilindungi.
+            </p>
+</footer>
+</main>
+</body></html>

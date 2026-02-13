@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Automated Budget Estimation (HPS) Tool - KKP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation / Header -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center gap-4">
+<img alt="KKP Logo" class="h-10 w-auto" data-alt="Official logo of Ministry of Marine Affairs and Fisheries Indonesia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL0gBFB9sFkgJz8z1DBU6odDA9SUSr4DdWn-5VK8oB0-SaVrA8ut_w3hUbW5XjFz18VUCGsRbcwnUGSrirNMGwDfcSIHyWuLDjwUYDxzhqlpCctXZ4bb_QNCzygr0f0gaItKBtZbWqFYqqdw4vlDJsg5sSfEUdWhmKo_s8zfSnOeKh8yAjr9DsarGtBvFK7JU3dstGEdvfciltDiYeyNWS-4ptm7Q_WzQ4RlKwvAbLYH88102XNvHW-MNQcx37OFqS3CCbkuS-Bg"/>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-700"></div>
+<div>
+<h1 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Sistem Informasi KNMP</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Kementerian Kelautan dan Perikanan</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-icons">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200 dark:border-slate-700">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold">Kelompok Suka Maju</p>
+<p class="text-xs text-slate-500">Ketua Kelompok</p>
+</div>
+<div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                            KS
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Breadcrumb & Title -->
+<div class="mb-8">
+<nav aria-label="Breadcrumb" class="flex text-sm text-slate-500 dark:text-slate-400 mb-2">
+<ol class="inline-flex items-center space-x-1 md:space-x-3">
+<li class="inline-flex items-center">
+<a class="hover:text-primary" href="#">Beranda</a>
+</li>
+<li>
+<div class="flex items-center">
+<span class="material-icons text-sm mx-1">chevron_right</span>
+<a class="hover:text-primary" href="#">Proposal Bantuan</a>
+</div>
+</li>
+<li aria-current="page">
+<div class="flex items-center">
+<span class="material-icons text-sm mx-1">chevron_right</span>
+<span class="text-slate-900 dark:text-white font-medium">Estimasi HPS Otomatis</span>
+</div>
+</li>
+</ol>
+</nav>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Alat Estimasi Anggaran (HPS) Otomatis</h2>
+<p class="text-slate-600 dark:text-slate-400">Penghitungan Rencana Anggaran Biaya (RAB) berdasarkan standar Redesain KNMP.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Configuration & Inputs -->
+<div class="lg:col-span-2 space-y-6">
+<!-- Location & Project Selection -->
+<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+<div class="flex items-center gap-2 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">
+<span class="material-icons text-primary">location_on</span>
+<h3 class="font-semibold text-lg">Konfigurasi Lokasi &amp; Bangunan</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Provinsi</label>
+<select class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-800 focus:ring-primary focus:border-primary">
+<option>Jawa Tengah</option>
+<option>Jawa Barat</option>
+<option>Jawa Timur</option>
+<option>Sulawesi Utara</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Kabupaten / Kota</label>
+<select class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-800 focus:ring-primary focus:border-primary">
+<option>Kab. Cilacap</option>
+<option>Kab. Brebes</option>
+<option>Kab. Kebumen</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Tipe Bangunan</label>
+<select class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-800 focus:ring-primary focus:border-primary">
+<option>Balai Pertemuan Nelayan (Tipe A)</option>
+<option>Cold Storage Kecil</option>
+<option>Tambat Labuh Portabel</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Luas Bangunan (m²)</label>
+<div class="relative">
+<input class="w-full rounded-lg border-slate-300 dark:border-slate-700 dark:bg-slate-800 focus:ring-primary focus:border-primary pr-12" type="number" value="120"/>
+<span class="absolute right-3 top-2 text-slate-400 text-sm">m²</span>
+</div>
+</div>
+</div>
+<div class="mt-6 p-4 bg-primary/5 rounded-lg border border-primary/20 flex items-start gap-3">
+<span class="material-icons text-primary text-xl">info</span>
+<div>
+<p class="text-sm text-primary font-medium">Data HPS Terupdate</p>
+<p class="text-xs text-primary/80">Harga satuan material dan upah kerja disesuaikan dengan Keputusan Bupati Cilacap No. 500/2023 per tanggal 12 November 2023.</p>
+</div>
+</div>
+</section>
+<!-- Detailed Cost Breakdown -->
+<section class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-icons text-primary">list_alt</span>
+<h3 class="font-semibold text-lg">Rincian Pekerjaan &amp; Biaya Satuan</h3>
+</div>
+<span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold rounded-full">STANDAR REDESAIN KNMP</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 uppercase text-[11px] tracking-wider font-bold">
+<th class="px-6 py-4">No</th>
+<th class="px-6 py-4">Uraian Pekerjaan</th>
+<th class="px-6 py-4">Satuan</th>
+<th class="px-6 py-4 text-center">Volume</th>
+<th class="px-6 py-4 text-right">Harga Satuan (Rp)</th>
+<th class="px-6 py-4 text-right">Jumlah (Rp)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Category Header -->
+<tr class="bg-slate-50/50 dark:bg-slate-800/30">
+<td class="px-6 py-3 font-bold text-primary" colspan="6">I. PEKERJAAN PERSIAPAN</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-slate-500">1.1</td>
+<td class="px-6 py-4 font-medium">Pembersihan Lahan &amp; Perataan</td>
+<td class="px-6 py-4 text-slate-500 text-center">m²</td>
+<td class="px-6 py-4 text-center">150.00</td>
+<td class="px-6 py-4 text-right">15,400</td>
+<td class="px-6 py-4 text-right font-medium">2,310,000</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-slate-500">1.2</td>
+<td class="px-6 py-4 font-medium">Pemasangan Bowplank</td>
+<td class="px-6 py-4 text-slate-500 text-center">m'</td>
+<td class="px-6 py-4 text-center">45.00</td>
+<td class="px-6 py-4 text-right">98,200</td>
+<td class="px-6 py-4 text-right font-medium">4,419,000</td>
+</tr>
+<!-- Category Header -->
+<tr class="bg-slate-50/50 dark:bg-slate-800/30">
+<td class="px-6 py-3 font-bold text-primary" colspan="6">II. PEKERJAAN TANAH &amp; PONDASI</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-slate-500">2.1</td>
+<td class="px-6 py-4 font-medium">Galian Tanah Pondasi</td>
+<td class="px-6 py-4 text-slate-500 text-center">m³</td>
+<td class="px-6 py-4 text-center">32.40</td>
+<td class="px-6 py-4 text-right">78,500</td>
+<td class="px-6 py-4 text-right font-medium">2,543,400</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-slate-500">2.2</td>
+<td class="px-6 py-4 font-medium">Pasangan Batu Kali 1:4</td>
+<td class="px-6 py-4 text-slate-500 text-center">m³</td>
+<td class="px-6 py-4 text-center">18.50</td>
+<td class="px-6 py-4 text-right">1,240,000</td>
+<td class="px-6 py-4 text-right font-medium">22,940,000</td>
+</tr>
+<!-- Category Header -->
+<tr class="bg-slate-50/50 dark:bg-slate-800/30">
+<td class="px-6 py-3 font-bold text-primary" colspan="6">III. PEKERJAAN BETON &amp; DINDING</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-slate-500">3.1</td>
+<td class="px-6 py-4 font-medium">Beton Bertulang K-225 (Sloof)</td>
+<td class="px-6 py-4 text-slate-500 text-center">m³</td>
+<td class="px-6 py-4 text-center">5.20</td>
+<td class="px-6 py-4 text-right">4,550,000</td>
+<td class="px-6 py-4 text-right font-medium">23,660,000</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-slate-500">3.2</td>
+<td class="px-6 py-4 font-medium">Pasangan Dinding Bata Merah 1:4</td>
+<td class="px-6 py-4 text-slate-500 text-center">m²</td>
+<td class="px-6 py-4 text-center">112.00</td>
+<td class="px-6 py-4 text-right">185,000</td>
+<td class="px-6 py-4 text-right font-medium">20,720,000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 flex justify-center border-t border-slate-100 dark:border-slate-800">
+<button class="flex items-center gap-2 text-primary font-semibold text-sm hover:underline">
+<span class="material-icons text-sm">add</span> Tampilkan Seluruh Rincian (24 Item)
+                        </button>
+</div>
+</section>
+</div>
+<!-- Right Column: Summary & Actions -->
+<div class="lg:col-span-1 space-y-6">
+<!-- Summary Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-md border border-slate-200 dark:border-slate-800 overflow-hidden sticky top-24">
+<div class="bg-primary p-6 text-white">
+<h3 class="text-sm uppercase tracking-wider font-bold opacity-80 mb-1">Total Estimasi Biaya</h3>
+<div class="text-3xl font-bold">Rp 345.820.000</div>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Subtotal Biaya Konstruksi</span>
+<span class="font-semibold">Rp 311.549.550</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">PPN 11%</span>
+<span class="font-semibold text-red-500">+ Rp 34.270.450</span>
+</div>
+<div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+<span class="text-sm font-bold text-slate-900 dark:text-white uppercase">Grand Total</span>
+<span class="text-lg font-bold text-primary">Rp 345.820.000</span>
+</div>
+<div class="pt-6 space-y-3">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors">
+<span class="material-icons">download</span>
+                                Download RAB Preview (PDF)
+                            </button>
+<button class="w-full bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors">
+<span class="material-icons">save</span>
+                                Simpan Draft Proposal
+                            </button>
+</div>
+</div>
+<!-- Guidelines Card -->
+<div class="m-6 mt-0 p-4 bg-slate-50 dark:bg-slate-800 rounded-lg border border-dashed border-slate-300 dark:border-slate-600">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-icons text-orange-500 text-sm">warning</span>
+<span class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase">Batas Anggaran</span>
+</div>
+<p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Maksimal pagu anggaran untuk Balai Nelayan Tipe A adalah <span class="font-bold text-slate-700 dark:text-slate-200 text-xs">Rp 400.000.000</span>. Estimasi saat ini masih berada dalam batas yang diizinkan.
+                        </p>
+<div class="mt-3 w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+<div class="bg-green-500 h-full w-[86%]"></div>
+</div>
+</div>
+</div>
+<!-- Map / Context Component -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden p-1">
+<div class="relative h-48 rounded-lg overflow-hidden group">
+<img alt="Maps Location" class="w-full h-full object-cover grayscale opacity-70" data-alt="Map showing the location of the proposed project site in Cilacap" data-location="Cilacap, Indonesia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG2QN1aqE8CCsHkq8pYn2QkAy4f8q_0V6lzAeF0ID07RDYEltMq-hRV_fwjxvofmC8y_IC7doVQ9SFYPm-lcLv39reiSyVPZsqYiIBPyUnyZ8MKUIKDjL-63E7bzeFAF5FwQO0pshe75FBDfhcjF5IVvcAgp9bkgmjMb3HRFprvdLmCrhooCobXgBlIz0JMoFcFLn1aev-RbWB2pjFs_7i_GvnndEBzaqX81-FDS2fAUHh3pKk3qWn_4S4I0B1aShuD-BnlVdu-Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-4">
+<p class="text-white text-xs font-medium uppercase tracking-widest">Titik Lokasi Proyek</p>
+<p class="text-white font-bold">Kec. Adipala, Kab. Cilacap</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Meta -->
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 mt-10 border-t border-slate-200 dark:border-slate-800">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-6">
+<img alt="Satu Data KKP" class="h-6 opacity-50 grayscale hover:grayscale-0 transition-all cursor-pointer" data-alt="Satu Data KKP program logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcjusMMe1eP998cnoQLGzJDDNz2SvH5c9oUEDvbse7qd-Fgprs3ukW0cYujtm_qyEbiWsGTSViYytFHt8zxurI_JRCS8bKkZWPDBpvn1yDs_AItdL7c40eUl8tlQ_7M_g2fr62XruI9cyaAuC7LYTr4EvAAnV1u680jzZh7tulc0-uqPThaBsgTy6Hv-ADx1UO-Q5hAOjRm8yylWOaN6wIszLIeWL2RNtX3OqgY64nLdqCOuJpKZXFT2Elzy7bGcFT4Hs3YEdv_w"/>
+<img alt="Kemendagri" class="h-6 opacity-50 grayscale hover:grayscale-0 transition-all cursor-pointer" data-alt="Ministry of Home Affairs logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4h7JM2UYtTnwhj6j1woQZrMSWDE5pYsTYA3AxTXYSZ-cUgj5l1ImQdrRibhpVdS8YCdb9b5Nq6QDM2GqhYcvo2VlPhhKlZeBHhi1n9-QNqS8OV2yvbY2-gM1Rlbt8U-euBxzBKVkvHXYn-xKcUQvyIXHFInrIhreAlcALLA33xOnakXniI2N4KX6kYynb1Ggkj1SE0Wyh4DuMNuWZ6v822Ttid9E527x2KNDJZ0rOPPzWDUpPQtwYJYwvoqjw2ZzxeyPaYTRlpw"/>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400">© 2024 Kementerian Kelautan dan Perikanan Republik Indonesia. Semua Hak Dilindungi.</p>
+</div>
+</footer>
+</body></html>

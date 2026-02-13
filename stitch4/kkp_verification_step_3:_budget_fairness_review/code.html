@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KKP Verification Step 3: Budget Fairness Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .table-sticky-header th { position: sticky; top: 0; z-index: 10; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Header / Navigation -->
+<header class="bg-white dark:bg-slate-900 border-b border-primary/10 px-6 py-4 sticky top-0 z-50">
+<div class="max-w-[1600px] mx-auto flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons text-white">account_balance</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-slate-800 dark:text-white leading-none">KKP Verification System</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Proposal Review • Financial Audit Portal</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3 px-4 py-2 bg-primary/5 rounded-lg border border-primary/10">
+<span class="material-icons text-primary text-sm">person</span>
+<div class="text-right">
+<p class="text-xs font-semibold leading-none">Aris Setiawan</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider">Financial/HPS Verifier</p>
+</div>
+</div>
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-[1600px] mx-auto p-6 space-y-6">
+<!-- Progress Stepper -->
+<nav class="flex items-center justify-between bg-white dark:bg-slate-900 p-4 rounded-xl border border-primary/10 shadow-sm">
+<div class="flex items-center gap-8 w-full overflow-x-auto hide-scrollbar">
+<div class="flex items-center gap-3 opacity-50 whitespace-nowrap">
+<span class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-sm">1</span>
+<span class="text-sm font-medium">Administration</span>
+</div>
+<div class="h-px w-12 bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-3 opacity-50 whitespace-nowrap">
+<span class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold text-sm">2</span>
+<span class="text-sm font-medium">Technical Spec</span>
+</div>
+<div class="h-px w-12 bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-3 whitespace-nowrap">
+<span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">3</span>
+<span class="text-sm font-bold text-primary">Phase 3: Financial/HPS Review</span>
+</div>
+<div class="h-px w-12 bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-3 opacity-30 whitespace-nowrap">
+<span class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center font-bold text-sm text-slate-500">4</span>
+<span class="text-sm font-medium text-slate-400">Final Verification</span>
+</div>
+</div>
+</nav>
+<div class="grid grid-cols-12 gap-6">
+<!-- Main Content Area -->
+<div class="col-span-12 lg:col-span-9 space-y-6">
+<!-- Proposal Info Summary -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/10 shadow-sm flex flex-wrap gap-10 items-center">
+<div>
+<p class="text-xs text-slate-500 uppercase tracking-wide font-semibold">Group Name (KUB)</p>
+<h2 class="text-xl font-bold text-slate-800 dark:text-white">Samudera Makmur Jaya</h2>
+</div>
+<div class="h-10 w-px bg-slate-200 dark:bg-slate-800"></div>
+<div>
+<p class="text-xs text-slate-500 uppercase tracking-wide font-semibold">Proposal ID</p>
+<p class="text-base font-medium">#PRP-2023-JKT-0921</p>
+</div>
+<div class="h-10 w-px bg-slate-200 dark:bg-slate-800"></div>
+<div>
+<p class="text-xs text-slate-500 uppercase tracking-wide font-semibold">Region</p>
+<p class="text-base font-medium">Jawa Timur - Area III</p>
+</div>
+<div class="ml-auto text-right">
+<p class="text-xs text-slate-500 uppercase tracking-wide font-semibold">Current Proposed Total</p>
+<p class="text-2xl font-bold text-primary">Rp 452,500,000</p>
+</div>
+</div>
+<!-- Budget Table Container -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-primary/10 shadow-sm overflow-hidden">
+<div class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50">
+<h3 class="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+<span class="material-icons text-primary">analytics</span>
+                            RAB vs Regional HPS Comparison
+                        </h3>
+<div class="flex gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span> Within HPS
+                            </span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400">
+<span class="w-1.5 h-1.5 rounded-full bg-orange-500 mr-1.5"></span> Over Budget
+                            </span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left table-sticky-header">
+<thead class="text-xs text-slate-500 uppercase bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
+<tr>
+<th class="px-6 py-4 font-semibold">Item Specification</th>
+<th class="px-4 py-4 font-semibold text-center">Qty</th>
+<th class="px-4 py-4 font-semibold text-right">Proposed Price (IDR)</th>
+<th class="px-4 py-4 font-semibold text-right bg-primary/5">Regional HPS (IDR)</th>
+<th class="px-4 py-4 font-semibold text-right">Difference (%)</th>
+<th class="px-4 py-4 font-semibold text-center">Verifier Adjustment</th>
+<th class="px-6 py-4 font-semibold text-center">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Item 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold text-slate-700 dark:text-slate-200">Outboard Motor 15HP</div>
+<div class="text-[10px] text-slate-400 font-mono mt-0.5">Brand: Yamaha / 2-Stroke</div>
+</td>
+<td class="px-4 py-4 text-center font-medium">5 Unit</td>
+<td class="px-4 py-4 text-right font-mono">32,500,000</td>
+<td class="px-4 py-4 text-right font-mono bg-primary/5">30,000,000</td>
+<td class="px-4 py-4 text-right">
+<span class="text-orange-600 font-bold">+8.33%</span>
+</td>
+<td class="px-4 py-4">
+<input class="w-full text-right text-xs bg-white dark:bg-slate-900 border-orange-200 dark:border-orange-900/50 rounded focus:ring-primary focus:border-primary font-mono" type="text" value="30,000,000"/>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="material-icons text-orange-500 text-lg">warning</span>
+</td>
+</tr>
+<!-- Item 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold text-slate-700 dark:text-slate-200">Gill Net Monofilament</div>
+<div class="text-[10px] text-slate-400 font-mono mt-0.5">Mesh Size: 2.5" / 0.20mm</div>
+</td>
+<td class="px-4 py-4 text-center font-medium">20 Set</td>
+<td class="px-4 py-4 text-right font-mono">1,200,000</td>
+<td class="px-4 py-4 text-right font-mono bg-primary/5">1,250,000</td>
+<td class="px-4 py-4 text-right">
+<span class="text-green-600 font-bold">-4.00%</span>
+</td>
+<td class="px-4 py-4 text-center">
+<span class="text-slate-400 italic text-[11px]">No Adjustment</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="material-icons text-green-500 text-lg">check_circle</span>
+</td>
+</tr>
+<!-- Item 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold text-slate-700 dark:text-slate-200">Cool Box Polyethylene</div>
+<div class="text-[10px] text-slate-400 font-mono mt-0.5">Capacity: 200 Liters</div>
+</td>
+<td class="px-4 py-4 text-center font-medium">10 Pcs</td>
+<td class="px-4 py-4 text-right font-mono">4,500,000</td>
+<td class="px-4 py-4 text-right font-mono bg-primary/5">3,800,000</td>
+<td class="px-4 py-4 text-right">
+<span class="text-orange-600 font-bold">+18.4%</span>
+</td>
+<td class="px-4 py-4">
+<input class="w-full text-right text-xs bg-white dark:bg-slate-900 border-orange-200 dark:border-orange-900/50 rounded focus:ring-primary focus:border-primary font-mono" type="text" value="3,800,000"/>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="material-icons text-orange-500 text-lg">warning</span>
+</td>
+</tr>
+<!-- Item 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="font-bold text-slate-700 dark:text-slate-200">Life Jacket Professional</div>
+<div class="text-[10px] text-slate-400 font-mono mt-0.5">Standard SOLAS</div>
+</td>
+<td class="px-4 py-4 text-center font-medium">15 Pcs</td>
+<td class="px-4 py-4 text-right font-mono">850,000</td>
+<td class="px-4 py-4 text-right font-mono bg-primary/5">850,000</td>
+<td class="px-4 py-4 text-right">
+<span class="text-slate-500">0.00%</span>
+</td>
+<td class="px-4 py-4 text-center">
+<span class="text-slate-400 italic text-[11px]">No Adjustment</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="material-icons text-green-500 text-lg">check_circle</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+<p class="text-xs text-slate-500 italic">* Values are in Indonesian Rupiah (IDR)</p>
+<button class="text-xs font-bold text-primary hover:underline flex items-center gap-1">
+<span class="material-icons text-sm">add_circle_outline</span> Add Manual Observation Item
+                        </button>
+</div>
+</div>
+<!-- Audit Log / Remarks -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/10 shadow-sm">
+<h4 class="font-bold text-slate-700 dark:text-slate-200 mb-4 flex items-center gap-2">
+<span class="material-icons text-primary">rate_review</span> Verifier Observations &amp; Notes
+                    </h4>
+<div class="space-y-4">
+<div class="bg-slate-50 dark:bg-slate-800 p-3 rounded border-l-4 border-primary">
+<p class="text-xs font-bold text-primary mb-1">System Audit Note:</p>
+<p class="text-sm">Detected 2 items exceeding Regional HPS for Area III (Jawa Timur). Adjustments applied based on 2023 Price Catalog.</p>
+</div>
+<textarea class="w-full text-sm bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg focus:ring-primary focus:border-primary" placeholder="Write internal verification notes here..." rows="3"></textarea>
+</div>
+</div>
+</div>
+<!-- Sidebar / Action Panel -->
+<div class="col-span-12 lg:col-span-3 space-y-6">
+<!-- Calculation Summary Card -->
+<div class="bg-primary text-white p-6 rounded-xl shadow-lg relative overflow-hidden">
+<div class="relative z-10 space-y-4">
+<h4 class="text-xs uppercase tracking-widest font-bold opacity-80">Final Calculation</h4>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="text-[10px] opacity-70">Total Proposed</span>
+<span class="font-mono text-sm">452,500,000</span>
+</div>
+<div class="flex justify-between items-end text-orange-200">
+<span class="text-[10px] opacity-70">Discrepancy (Total)</span>
+<span class="font-mono text-sm font-bold">+19,500,000</span>
+</div>
+<div class="h-px bg-white/20 my-2"></div>
+<div class="flex justify-between items-end">
+<span class="text-sm font-bold">Adjusted Total</span>
+<span class="text-2xl font-bold font-mono tracking-tight">433,000,000</span>
+</div>
+</div>
+<div class="bg-white/10 p-3 rounded-lg flex items-center gap-3">
+<span class="material-icons text-orange-300">info</span>
+<p class="text-[11px] leading-tight">Current adjustment reflects a 4.3% decrease from the original proposal.</p>
+</div>
+</div>
+<!-- Decorative background pattern -->
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-icons text-[120px]">payments</span>
+</div>
+</div>
+<!-- Reference Panel -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-primary/10 shadow-sm">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Reference Docs</h4>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer transition-colors border border-transparent hover:border-primary/20">
+<div class="w-8 h-8 rounded bg-red-100 text-red-600 flex items-center justify-center">
+<span class="material-icons text-sm">picture_as_pdf</span>
+</div>
+<div>
+<p class="text-xs font-bold leading-none">HPS_Jatim_2023.pdf</p>
+<p class="text-[10px] text-slate-400 mt-1">Updated 2 months ago</p>
+</div>
+</li>
+<li class="flex items-center gap-3 p-2 hover:bg-slate-50 dark:hover:bg-slate-800 rounded cursor-pointer transition-colors border border-transparent hover:border-primary/20">
+<div class="w-8 h-8 rounded bg-blue-100 text-blue-600 flex items-center justify-center">
+<span class="material-icons text-sm">description</span>
+</div>
+<div>
+<p class="text-xs font-bold leading-none">Original_RAB_KUB.xlsx</p>
+<p class="text-[10px] text-slate-400 mt-1">Uploaded by Applicant</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Action Panel -->
+<div class="space-y-3">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+<span class="material-icons">task_alt</span>
+                        Approve Budget Plan
+                    </button>
+<button class="w-full bg-white dark:bg-slate-900 border border-orange-200 dark:border-orange-900/50 text-orange-600 font-bold py-3 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+<span class="material-icons">history_edu</span>
+                        Return for Revision
+                    </button>
+<button class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 font-bold py-3 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+<span class="material-icons">block</span>
+                        Reject Proposal
+                    </button>
+</div>
+<!-- Verifier ID Card -->
+<div class="bg-slate-100 dark:bg-slate-800/50 p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700">
+<p class="text-[10px] text-slate-500 font-semibold mb-2 flex items-center gap-1">
+<span class="material-icons text-xs">verified_user</span> DIGITAL SIGNATURE READY
+                    </p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a professional financial verifier" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9ue3mU0WGk2U-gA9h4s8lQcZq4pwjpGnce9rBi2dmm08_0CPqthWUbZVrsqJ0wKW5hgRX4Il2JdZvXb-Tk2gcuap4CvMetzR-_hWzhF0HuA7hzJIs6OgTWp93iwi5L9G4RpjrrNa1_ME5M-SebcxMjSBeZSSxGSPkSjZfYUj3_m6w4ygDQTSmmyiMXwoImnBOWlA_zMYjSx6ExI-TUgSy7tUd2upeBvflJ0izrrOpXZKKiDh8310wZqax1VNvMtwaPXPMjnwtBA"/>
+</div>
+<div>
+<p class="text-xs font-bold">Aris Setiawan</p>
+<p class="text-[9px] text-slate-500">ID: KKP-FIN-2910</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Help -->
+<footer class="max-w-[1600px] mx-auto px-6 py-8 flex justify-between items-center text-slate-400">
+<p class="text-xs">© 2023 Kementerian Kelautan dan Perikanan RI. All Rights Reserved.</p>
+<div class="flex gap-4">
+<a class="text-xs hover:text-primary" href="#">System Manual</a>
+<a class="text-xs hover:text-primary" href="#">Regional Price Policy</a>
+<a class="text-xs hover:text-primary" href="#">Technical Support</a>
+</div>
+</footer>
+</body></html>

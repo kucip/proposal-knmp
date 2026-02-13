@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KKP Administrator Dashboard | Redesain KNMP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 font-display">
+<!-- Layout Wrapper -->
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 fixed h-full z-50">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-icons-round">anchor</span>
+</div>
+<div>
+<h1 class="font-bold text-lg leading-tight tracking-tight text-primary">KKP RI</h1>
+<p class="text-[10px] uppercase font-bold text-slate-400">Redesain KNMP</p>
+</div>
+</div>
+</div>
+<nav class="mt-4 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-lg font-medium" href="#">
+<span class="material-icons-round text-xl">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons-round text-xl">assignment</span>
+<span>Kelola Proposal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons-round text-xl">account_balance</span>
+<span>Basis Data Desa</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons-round text-xl">assessment</span>
+<span>Laporan Tahunan</span>
+</a>
+<div class="pt-4 pb-2 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Pengaturan</div>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons-round text-xl">settings</span>
+<span>Konfigurasi</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-icons-round text-xl">help_outline</span>
+<span>Bantuan</span>
+</a>
+</nav>
+<div class="absolute bottom-0 w-full p-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="Official headshot of a male administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMU7IH7SBaOl1Okm6RIZzQYWy0TJ8ONhjiZq67RvV5kunFjZV8NMJlZNoNqcLm9_RIOHIZT9euXrK8fI0Wv3LQet7Besyv8lfXwG0LkJdyUMRToWjNoAluG06KhU07V1iyviEHxyLWApH_e1rANkCx6lCNkyL6sS9M94B1Sp8c-oQQsEGRVEzojce6Q9VXCsBky2AwSlT7R3MafmDJ-ATebDnXSIGt1Eu3k06Esm30rAsT2bvjtrKPOK6yYpP2KKadNI-53WHIKA"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold truncate">Budi Santoso</p>
+<p class="text-xs text-slate-500 truncate">Admin Pusat KKP</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-64 p-8">
+<!-- Header -->
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h2 class="text-2xl font-bold">Ringkasan Dashboard</h2>
+<p class="text-slate-500 text-sm">Pemantauan usulan bantuan infrastruktur nelayan nasional.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-icons-round absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="pl-10 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm w-64 transition-all" placeholder="Cari proposal..." type="text"/>
+</div>
+<button class="relative p-2 text-slate-400 hover:text-primary bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg">
+<span class="material-icons-round">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-blue-600 transition-all shadow-lg shadow-primary/20">
+<span class="material-icons-round text-sm">download</span>
+<span>Ekspor Data</span>
+</button>
+</div>
+</header>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-blue-50 dark:bg-blue-900/20 text-blue-600 rounded-lg flex items-center justify-center">
+<span class="material-icons-round">description</span>
+</div>
+<span class="text-[10px] font-bold px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full">+12% Bulan Ini</span>
+</div>
+<p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Total Proposal</p>
+<h3 class="text-3xl font-bold mt-1">1,284</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-600 rounded-lg flex items-center justify-center">
+<span class="material-icons-round">pending_actions</span>
+</div>
+</div>
+<p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Menunggu Verifikasi</p>
+<h3 class="text-3xl font-bold mt-1">456</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+<span class="material-icons-round">engineering</span>
+</div>
+</div>
+<p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Review Teknis</p>
+<h3 class="text-3xl font-bold mt-1">312</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 bg-green-50 dark:bg-green-900/20 text-green-600 rounded-lg flex items-center justify-center">
+<span class="material-icons-round">check_circle</span>
+</div>
+</div>
+<p class="text-slate-500 text-xs font-semibold uppercase tracking-wider">Disetujui / Realisasi</p>
+<h3 class="text-3xl font-bold mt-1">516</h3>
+</div>
+</div>
+<!-- Spatial Overview & Distribution -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8 mb-8">
+<!-- Map Panel -->
+<div class="xl:col-span-2 bg-white dark:bg-slate-900 p-1 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 relative overflow-hidden h-[500px]">
+<div class="absolute top-4 left-4 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur p-4 rounded-lg shadow-md border border-slate-200 dark:border-slate-800">
+<h4 class="font-bold text-sm mb-3">Filter Wilayah</h4>
+<div class="space-y-3">
+<select class="block w-full text-xs border-slate-200 dark:border-slate-700 bg-transparent rounded-lg focus:ring-primary focus:border-primary">
+<option>Seluruh Indonesia</option>
+<option>Jawa Barat</option>
+<option>Maluku Utara</option>
+<option>Papua Barat</option>
+</select>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary bg-transparent border-slate-300" type="checkbox"/>
+<span class="text-xs">Cold Storage</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary bg-transparent border-slate-300" type="checkbox"/>
+<span class="text-xs">Dermaga Kecil</span>
+</label>
+</div>
+</div>
+</div>
+<div class="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center overflow-hidden">
+<!-- Abstract placeholder for map -->
+<div class="relative w-full h-full">
+<img alt="Map of Indonesia Overview" class="w-full h-full object-cover opacity-60 dark:opacity-40 grayscale-[50%]" data-alt="Stylized map of Indonesia with data points" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhXxrx9Qic2HJGL2A1bW_ZmCdZsYNIGNcvoOMJWC9RZYD3X1xRMewh2UHS_SiURrLLTP4tN_Vxdq5RLhLGaX8NibxAqER1CTRuImyMwbkw9BbPyJAp-70kOebKYX45Ji-CGge_MVHSWTNlZ6aWDmls9I2L0JS3xSt8Bvtg7Hw7LxvyvRVOFaFhDkDA7_5pjdBpiRRulaDtEEiuTqvMvq3SofLxagYUtCdk45tV-xQ5owVAbaIT_QLqI2tkfbOrDFks3-jU-igyLA"/>
+<!-- Dummy Pins -->
+<div class="absolute top-1/2 left-1/4 -translate-y-10 group">
+<div class="w-4 h-4 bg-primary border-2 border-white rounded-full shadow-lg cursor-pointer"></div>
+<div class="hidden group-hover:block absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-white p-2 rounded shadow text-[10px] w-24 z-20 dark:bg-slate-800">
+<span class="font-bold">Kaltim Group</span><br/>Status: Verifikasi
+                                </div>
+</div>
+<div class="absolute top-1/3 right-1/4 group">
+<div class="w-4 h-4 bg-green-500 border-2 border-white rounded-full shadow-lg cursor-pointer"></div>
+</div>
+<div class="absolute bottom-1/4 left-1/2 group">
+<div class="w-4 h-4 bg-yellow-500 border-2 border-white rounded-full shadow-lg cursor-pointer"></div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur p-2 rounded-lg text-[10px] flex gap-4 border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span> Verifikasi</div>
+<div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> Disetujui</div>
+<div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-yellow-500"></span> Pending</div>
+</div>
+</div>
+<!-- Building Type Chart -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-bold">Jenis Bangunan</h4>
+<span class="material-icons-round text-slate-400 cursor-pointer">more_horiz</span>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium">Cold Storage Portable</span>
+<span class="text-sm font-bold">342</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 85%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium">Gudang Es</span>
+<span class="text-sm font-bold">215</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary/70" style="width: 60%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium">TPI (Pasar Ikan)</span>
+<span class="text-sm font-bold">189</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary/50" style="width: 50%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium">Dermaga Apung</span>
+<span class="text-sm font-bold">124</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary/30" style="width: 35%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium">Shelter Nelayan</span>
+<span class="text-sm font-bold">96</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary/20" style="width: 25%"></div>
+</div>
+</div>
+</div>
+<div class="mt-10 p-4 rounded-lg bg-primary/5 border border-primary/20">
+<p class="text-[11px] text-primary font-bold uppercase tracking-widest mb-1">Insight Terbaru</p>
+<p class="text-sm text-slate-600 dark:text-slate-400">Permintaan Cold Storage meningkat tajam di wilayah Maluku dalam 2 minggu terakhir.</p>
+</div>
+</div>
+</div>
+<!-- Recent Submissions Table -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<h4 class="font-bold">Pengajuan Terbaru</h4>
+<button class="text-primary text-sm font-bold hover:underline">Lihat Semua</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 uppercase text-[11px] font-bold tracking-wider">
+<th class="px-6 py-4">Nama Kelompok</th>
+<th class="px-6 py-4">Wilayah (Kab/Kota)</th>
+<th class="px-6 py-4">Kategori Bantuan</th>
+<th class="px-6 py-4">Tanggal Diajukan</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">MA</div>
+<span class="text-sm font-semibold">Maju Adil Makmur</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm">Wakatobi, Sultra</td>
+<td class="px-6 py-4">
+<span class="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">Gudang Beku Portabel</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">12 Okt 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span> Diajukan
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons-round text-xl">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">SB</div>
+<span class="text-sm font-semibold">Sinar Bahari Baru</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm">Bitung, Sulut</td>
+<td class="px-6 py-4">
+<span class="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">TPI Higienis</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">10 Okt 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Verifikasi Teknis
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons-round text-xl">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">KS</div>
+<span class="text-sm font-semibold">Karang Segoro</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm">Cilacap, Jateng</td>
+<td class="px-6 py-4">
+<span class="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">Cold Storage (Bangunan)</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">09 Okt 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Disetujui
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons-round text-xl">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">LM</div>
+<span class="text-sm font-semibold">Laut Merah Jaya</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm">Banyuwangi, Jatim</td>
+<td class="px-6 py-4">
+<span class="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">Dermaga Apung</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">08 Okt 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Ditolak
+                                    </span>
+</td>
+<td class="px-6 py-4 text-center">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons-round text-xl">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm text-slate-500">
+<p>Menampilkan 4 dari 1,284 proposal</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-50 transition-colors disabled:opacity-50" disabled="">Sebelumnya</button>
+<button class="px-3 py-1 bg-primary text-white rounded">1</button>
+<button class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-50 transition-colors">2</button>
+<button class="px-3 py-1 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-50 transition-colors">Selanjutnya</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

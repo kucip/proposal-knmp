@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KKP Member &amp; Group Document Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-50 bg-white dark:bg-slate-900 border-b border-primary/10 shadow-sm">
+<div class="max-w-[1600px] mx-auto px-4 h-16 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-primary p-1.5 rounded-lg">
+<span class="material-icons text-white">verified_user</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight text-primary">KKP VERIFY</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400 -mt-1 uppercase tracking-widest font-semibold">Admin Workbench</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-4 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700">
+<span class="material-icons text-slate-400 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Search NIK or NIB..." type="text"/>
+</div>
+<div class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-700 pl-6">
+<div class="text-right">
+<p class="text-sm font-semibold">Budi Santoso</p>
+<p class="text-xs text-slate-500">Senior Verifier</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold border border-primary/20">
+                        BS
+                    </div>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-[1600px] mx-auto p-4 lg:p-6 grid grid-cols-12 gap-6 h-[calc(100vh-80px)]">
+<!-- Left Sidebar: Group Queue -->
+<div class="col-span-12 lg:col-span-3 flex flex-col gap-4 overflow-hidden">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+<span class="material-icons text-primary text-sm">list</span>
+                    Verification Queue
+                </h2>
+<span class="bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-bold">24 PENDING</span>
+</div>
+<!-- Stats Overview Cards -->
+<div class="grid grid-cols-2 gap-2 mb-2">
+<div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+<p class="text-[10px] text-slate-500 uppercase font-bold">Manual Req.</p>
+<p class="text-xl font-bold text-amber-500">12</p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+<p class="text-[10px] text-slate-500 uppercase font-bold">Today Done</p>
+<p class="text-xl font-bold text-emerald-500">45</p>
+</div>
+</div>
+<!-- List of Groups -->
+<div class="flex-1 overflow-y-auto pr-1 flex flex-col gap-3 hide-scrollbar">
+<!-- Group Item Active -->
+<div class="bg-primary/5 border-2 border-primary p-4 rounded-xl cursor-pointer relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-1 h-full bg-primary"></div>
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] bg-primary text-white px-2 py-0.5 rounded-full font-bold">ACTIVE VIEW</span>
+<span class="text-[10px] text-slate-400">10 mins ago</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1">KUB Jala Samudera</h3>
+<p class="text-xs text-slate-500 mb-3">NIB: 9120001234567</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-slate-200 border-2 border-white dark:border-slate-800 flex items-center justify-center text-[10px] font-bold">JS</div>
+<div class="w-6 h-6 rounded-full bg-slate-300 border-2 border-white dark:border-slate-800 flex items-center justify-center text-[10px] font-bold">RM</div>
+<div class="w-6 h-6 rounded-full bg-primary/20 text-primary border-2 border-white dark:border-slate-800 flex items-center justify-center text-[10px] font-bold">+8</div>
+</div>
+<span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">DATA MISMATCH</span>
+</div>
+</div>
+<!-- Group Item Pending -->
+<div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 rounded-xl cursor-pointer hover:border-primary/50 transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-500 px-2 py-0.5 rounded-full font-bold">PENDING</span>
+<span class="text-[10px] text-slate-400">2 hrs ago</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1">Nelayan Makmur Sejahtera</h3>
+<p class="text-xs text-slate-500 mb-3">NIB: 9120009876543</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-slate-200 border-2 border-white dark:border-slate-800 flex items-center justify-center text-[10px] font-bold">AM</div>
+</div>
+<span class="text-[10px] font-bold text-slate-500 bg-slate-50 px-2 py-0.5 rounded border border-slate-200">NEW REGISTRY</span>
+</div>
+</div>
+<!-- Group Item Inconsistent -->
+<div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 rounded-xl cursor-pointer hover:border-primary/50 transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] bg-red-100 text-red-600 px-2 py-0.5 rounded-full font-bold">URGENT</span>
+<span class="text-[10px] text-slate-400">5 hrs ago</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1">Paguyuban Bahari Indah</h3>
+<p class="text-xs text-slate-500 mb-3">NIB: 9120005556667</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-slate-200 border-2 border-white dark:border-slate-800 flex items-center justify-center text-[10px] font-bold">PB</div>
+</div>
+<span class="text-[10px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">FLAGGED</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Workspace -->
+<div class="col-span-12 lg:col-span-9 flex flex-col gap-6 overflow-y-auto pr-2 hide-scrollbar">
+<!-- Comparison Workspace Card -->
+<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+<div class="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/50">
+<div class="flex items-center gap-4">
+<span class="material-icons text-primary">description</span>
+<h2 class="font-bold">Document Validity Comparison: SK &amp; NIB</h2>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-colors">
+<span class="material-icons text-sm">check_circle</span>
+                            MARK AUTHENTIC
+                        </button>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-white text-xs font-bold hover:bg-slate-50 transition-colors">
+<span class="material-icons text-sm">history_edu</span>
+                            REQUEST CLARIFICATION
+                        </button>
+</div>
+</div>
+<div class="grid grid-cols-2 divide-x divide-slate-200 dark:divide-slate-700">
+<!-- Left: Uploaded Document (OCR) -->
+<div class="p-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xs font-bold text-slate-500 uppercase flex items-center gap-1">
+<span class="material-icons text-sm">cloud_upload</span> Uploaded Document Scan
+                            </h3>
+<button class="text-primary text-[10px] font-bold flex items-center gap-1">
+                                VIEW ORIGINAL <span class="material-icons text-xs">open_in_new</span>
+</button>
+</div>
+<div class="aspect-[4/3] bg-slate-100 dark:bg-slate-900 rounded-lg mb-6 border-2 border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover opacity-50 grayscale contrast-125" data-alt="Official government business permit document scan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANNURJFRYUPNYPax3U-x7z-aIr_jibXUcIVLM_HIHJANdjsin23_z6XGHcbW-P6-hZCS2Mv-IdllFFj9U5JHoP2RnUq8hzhkwPagIqJTCBl8Mwb3LvF62t5gHG_SoX7taOBXKbKjj8qgIMMp29H1yCMT-aHiTXyDr5NbGwiowZmW6s9b0g-TuRVw0gLKmlxyKBed1RqwoS1qotvtgerM1-kZ4i7J8wJFsBtsYfiL3WkMROGP7FG3VdYRZDAu6A-JJzz0mQa7TXaw"/>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-700">
+<span class="text-xs text-slate-500">Legal Entity Name</span>
+<span class="text-sm font-semibold">KUB JALA SAMUDERA INDONESIA</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-700">
+<span class="text-xs text-slate-500">Business Registration (NIB)</span>
+<span class="text-sm font-semibold">9120001234567</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-700">
+<span class="text-xs text-slate-500">Establishment Date</span>
+<span class="text-sm font-semibold text-red-500 border-b border-red-500">12 JAN 2021</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-700">
+<span class="text-xs text-slate-500">Primary Business Type</span>
+<span class="text-sm font-semibold">Capture Fisheries</span>
+</div>
+</div>
+</div>
+<!-- Right: Live Database Record -->
+<div class="p-6 bg-primary/[0.02]">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-xs font-bold text-primary uppercase flex items-center gap-1">
+<span class="material-icons text-sm">gavel</span> OSS - Official Database
+                            </h3>
+<div class="flex items-center gap-1 text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
+<span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span> LIVE CONNECTED
+                            </div>
+</div>
+<div class="aspect-[4/3] bg-white dark:bg-slate-900 rounded-lg mb-6 border border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center p-8 text-center">
+<span class="material-icons text-slate-200 text-6xl mb-2">account_balance</span>
+<p class="text-[10px] text-slate-400 font-medium">Official Digital Record Placeholder</p>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-700">
+<span class="text-xs text-slate-500">Legal Entity Name</span>
+<span class="text-sm font-semibold text-emerald-600">KUB JALA SAMUDERA INDONESIA</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-700">
+<span class="text-xs text-slate-500">Business Registration (NIB)</span>
+<span class="text-sm font-semibold text-emerald-600">9120001234567</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-700">
+<span class="text-xs text-slate-500">Establishment Date</span>
+<div class="text-right">
+<span class="text-sm font-bold text-emerald-600">15 JAN 2021</span>
+<p class="text-[10px] text-red-500 font-bold italic">MISMATCH DETECTED</p>
+</div>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-700">
+<span class="text-xs text-slate-500">Primary Business Type</span>
+<span class="text-sm font-semibold text-emerald-600">Capture Fisheries</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Member Verification Section -->
+<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+<div class="p-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-icons text-primary">groups</span>
+<div>
+<h2 class="font-bold">Member NIK Verification</h2>
+<p class="text-[10px] text-slate-500 font-medium">Source: Dukcapil API Gateway</p>
+</div>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 hover:bg-primary/90 transition-all shadow-md shadow-primary/20">
+<span class="material-icons text-sm">sync</span>
+                        VERIFY ALL MEMBERS (10)
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-slate-50 dark:bg-slate-900/50 text-slate-500 font-bold uppercase text-[10px]">
+<tr>
+<th class="px-6 py-3">Member Name</th>
+<th class="px-6 py-3">National ID (NIK)</th>
+<th class="px-6 py-3">Verification Status</th>
+<th class="px-6 py-3 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-xs">AS</div>
+<span class="font-semibold">Agus Setiawan</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-slate-500">32750123****0001</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-emerald-600 font-bold text-xs bg-emerald-50 px-2 py-1 rounded w-max">
+<span class="material-icons text-[16px]">verified</span> AUTHENTIC
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary"><span class="material-icons text-lg">info</span></button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-xs">RM</div>
+<span class="font-semibold">Randi Maulana</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-slate-500">32750188****0005</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-amber-600 font-bold text-xs bg-amber-50 px-2 py-1 rounded w-max">
+<span class="material-icons text-[16px]">report_problem</span> INCONSISTENT DATA
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary"><span class="material-icons text-lg">info</span></button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-xs">SM</div>
+<span class="font-semibold">Siti Maryam</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-slate-500">32750144****0003</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-slate-500 font-bold text-xs bg-slate-50 px-2 py-1 rounded w-max">
+<span class="material-icons text-[16px]">pending</span> MANUAL CHECK REQ.
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary"><span class="material-icons text-lg">info</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Notes & Auditor Comment -->
+<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 mb-10">
+<h3 class="font-bold text-sm mb-4 flex items-center gap-2">
+<span class="material-icons text-primary text-sm">comment</span> Internal Verification Notes
+                </h3>
+<textarea class="w-full bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary placeholder:text-slate-400" placeholder="Add a note regarding the data mismatch or manual check findings..." rows="3"></textarea>
+<div class="mt-4 flex justify-between items-center">
+<p class="text-[10px] text-slate-500">Last saved: 12:45 PM Today</p>
+<div class="flex gap-4">
+<button class="text-slate-600 dark:text-slate-400 text-xs font-bold hover:underline">Clear Notes</button>
+<button class="bg-slate-800 dark:bg-slate-700 text-white px-4 py-2 rounded-lg text-xs font-bold">SAVE PROGRESS</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Global Floating Action Bar -->
+<div class="fixed bottom-6 right-6 flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 z-[100]">
+<div class="pr-6 border-r border-slate-200 dark:border-slate-700">
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Group ID</p>
+<p class="text-sm font-bold">KUB-2024-00129</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-white dark:bg-slate-800 text-red-500 border border-red-200 dark:border-red-900/30 px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-red-50 transition-colors">
+                REJECT GROUP
+            </button>
+<button class="bg-amber-500 text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-amber-600 transition-colors shadow-lg shadow-amber-500/20">
+                FLAG FOR AUDIT
+            </button>
+<button class="bg-primary text-white px-8 py-2.5 rounded-xl text-sm font-bold hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+                APPROVE GROUP
+            </button>
+</div>
+</div>
+</body></html>

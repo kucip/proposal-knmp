@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Group Profile &amp; Legality Management | KKP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#137fec",
+                "background-light": "#f6f7f8",
+                "background-dark": "#101922",
+              },
+              fontFamily: {
+                "display": ["Public Sans"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200">
+<!-- Top Navigation -->
+<nav class="bg-white dark:bg-slate-900 border-b border-primary/10 sticky top-0 z-50">
+<div class="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-icons">anchor</span>
+</div>
+<div class="hidden md:block">
+<h1 class="text-sm font-bold uppercase tracking-wider text-primary">Sistem Informasi Nelayan</h1>
+<p class="text-[10px] text-slate-500 font-medium">Kementerian Kelautan dan Perikanan</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-semibold">Budi Santoso</p>
+<p class="text-[10px] text-slate-500">Ketua Kelompok</p>
+</div>
+<div class="w-9 h-9 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
+                        BS
+                    </div>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-[1440px] mx-auto p-6">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h2 class="text-2xl font-bold tracking-tight">Data Kelompok Nelayan</h2>
+<span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full border border-amber-200 uppercase tracking-wide">
+                        Draft
+                    </span>
+</div>
+<p class="text-slate-500 text-sm">Kelola profil dan legalitas kelompok nelayan untuk verifikasi KKP.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold rounded-lg hover:bg-slate-50 transition-colors flex items-center gap-2">
+<span class="material-icons text-lg">save</span>
+                    Simpan Draft
+                </button>
+<button class="px-6 py-2.5 bg-primary text-white font-semibold rounded-lg opacity-50 cursor-not-allowed flex items-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-icons text-lg">verified</span>
+                    Ajukan Verifikasi
+                </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Main Content Area -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Section 1: Profil Kelompok -->
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex items-center gap-3">
+<span class="material-icons text-primary">groups</span>
+<h3 class="font-bold text-slate-700 dark:text-slate-200">Profil Utama Kelompok</h3>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Nama Kelompok</label>
+<input class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Contoh: KUB Arus Segara" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Tipe Kelompok</label>
+<select class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all appearance-none">
+<option value="">Pilih Tipe</option>
+<option value="kub">KUB (Kelompok Usaha Bersama)</option>
+<option value="koperasi">Koperasi Nelayan</option>
+<option value="pokmaswas">Pokmaswas</option>
+</select>
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Lokasi Operasional</label>
+<div class="relative">
+<span class="material-icons absolute left-3 top-2.5 text-slate-400 text-lg">place</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Provinsi, Kota/Kabupaten, Kecamatan" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Struktur Organisasi -->
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex items-center gap-3">
+<span class="material-icons text-primary">account_tree</span>
+<h3 class="font-bold text-slate-700 dark:text-slate-200">Struktur Kepengurusan</h3>
+</div>
+<div class="p-6 space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Ketua</label>
+<input class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Nama Lengkap Ketua" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Sekretaris</label>
+<input class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Nama Lengkap Sekretaris" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Bendahara</label>
+<input class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Nama Lengkap Bendahara" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Legal Documents -->
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-icons text-primary">assignment</span>
+<h3 class="font-bold text-slate-700 dark:text-slate-200">Dokumen Legalitas</h3>
+</div>
+<span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Wajib Diunggah</span>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- SK Decree Upload -->
+<div class="space-y-3">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider flex justify-between">
+<span>Surat Keputusan (SK)</span>
+<span class="text-red-500 font-black">*</span>
+</label>
+<div class="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-8 flex flex-col items-center justify-center bg-slate-50/30 hover:bg-primary/5 hover:border-primary transition-all cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 group-hover:text-primary group-hover:bg-primary/10 mb-3 transition-colors">
+<span class="material-icons">cloud_upload</span>
+</div>
+<p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Unggah File SK</p>
+<p class="text-[10px] text-slate-400 mt-1 uppercase tracking-tight">PDF (Maks. 5MB)</p>
+</div>
+</div>
+<!-- NIB Upload -->
+<div class="space-y-3">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider flex justify-between">
+<span>Nomor Induk Berusaha (NIB)</span>
+<span class="text-red-500 font-black">*</span>
+</label>
+<div class="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-8 flex flex-col items-center justify-center bg-slate-50/30 hover:bg-primary/5 hover:border-primary transition-all cursor-pointer group">
+<div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 group-hover:text-primary group-hover:bg-primary/10 mb-3 transition-colors">
+<span class="material-icons">description</span>
+</div>
+<p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Unggah File NIB</p>
+<p class="text-[10px] text-slate-400 mt-1 uppercase tracking-tight">PDF (Maks. 5MB)</p>
+</div>
+</div>
+</div>
+<div class="mx-6 mb-6 p-4 bg-primary/5 rounded-lg flex items-start gap-3">
+<span class="material-icons text-primary text-sm mt-0.5">info</span>
+<p class="text-xs text-primary leading-relaxed">
+                            Pastikan dokumen yang diunggah adalah dokumen asli yang masih berlaku dan telah disahkan oleh instansi terkait. Nama dalam SK harus sesuai dengan profil kelompok.
+                        </p>
+</div>
+</section>
+</div>
+<!-- Sidebar Checklist -->
+<aside class="lg:col-span-4">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm sticky top-24">
+<div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800">
+<h3 class="font-bold text-slate-700 dark:text-slate-200">Kepatuhan Standar KKP</h3>
+<div class="mt-4 h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-1/3 rounded-full"></div>
+</div>
+<div class="mt-2 flex justify-between items-center">
+<p class="text-[10px] font-bold text-slate-400 uppercase">Progres Kelengkapan</p>
+<p class="text-xs font-bold text-primary">35% Completed</p>
+</div>
+</div>
+<div class="p-4 space-y-1">
+<!-- Checklist Item: Completed -->
+<div class="flex items-start gap-3 p-3 rounded-lg bg-green-50/50 dark:bg-green-900/10 border border-green-100/50 dark:border-green-900/20">
+<div class="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center text-white shrink-0 mt-0.5">
+<span class="material-icons text-xs">check</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-green-700 dark:text-green-400">Profil Utama</h4>
+<p class="text-[10px] text-green-600/70 dark:text-green-500/50">Sudah diisi lengkap</p>
+</div>
+</div>
+<!-- Checklist Item: Pending -->
+<div class="flex items-start gap-3 p-3 rounded-lg border border-transparent">
+<div class="w-5 h-5 rounded-full border-2 border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-300 shrink-0 mt-0.5">
+<span class="text-[10px] font-bold">2</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-600 dark:text-slate-300">Struktur Organisasi</h4>
+<p class="text-[10px] text-slate-400">Wajib Ketua, Sekretaris, Bendahara</p>
+</div>
+</div>
+<!-- Checklist Item: Missing -->
+<div class="flex items-start gap-3 p-3 rounded-lg border border-transparent">
+<div class="w-5 h-5 rounded-full border-2 border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-300 shrink-0 mt-0.5">
+<span class="text-[10px] font-bold">3</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-600 dark:text-slate-300">Unggah SK (Decree)</h4>
+<p class="text-[10px] text-slate-400">Belum ada file terlampir</p>
+</div>
+</div>
+<!-- Checklist Item: Missing -->
+<div class="flex items-start gap-3 p-3 rounded-lg border border-transparent">
+<div class="w-5 h-5 rounded-full border-2 border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-300 shrink-0 mt-0.5">
+<span class="text-[10px] font-bold">4</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-slate-600 dark:text-slate-300">Unggah NIB</h4>
+<p class="text-[10px] text-slate-400">Belum ada file terlampir</p>
+</div>
+</div>
+</div>
+<div class="p-6 pt-2">
+<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Bantuan Teknis</p>
+<p class="text-[10px] text-slate-500 mb-4 leading-relaxed">Mengalami kendala saat mengunggah dokumen? Hubungi admin KKP setempat.</p>
+<a class="text-[10px] font-bold text-primary flex items-center gap-1 hover:underline" href="#">
+<span class="material-icons text-sm">support_agent</span>
+                                    Hubungi Support
+                                </a>
+</div>
+<!-- Background Pattern Decor -->
+<div class="absolute -right-4 -bottom-4 opacity-5 rotate-12">
+<span class="material-icons text-7xl text-primary">contact_support</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Map/Location Preview (Abstracted) -->
+<div class="max-w-[1440px] mx-auto px-6 pb-12">
+<div class="h-64 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 relative group">
+<img class="w-full h-full object-cover grayscale opacity-50 transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-100" data-alt="Modern satellite map showing coastal area" data-location="Coastal Indonesia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANCKuK0gCLlMs5Y3-DEToCyKe96oevdBGAv5pMxK2tpzLyRjKKY_nbPa89CDG4EHIkOJzu_qR5pcQIOzArmjhvt8npX0xCsdHtUT6mXSqxMuDK5ijwkAhXuGCirhzNNOJji_ovcGqGnJzFOfdh7MtkgN23k9sAiBz-aIKelRyvD5KCFNa2SbzgijSWk4935DDJq5GTMKz_82XAYz10RnTQBcga1h-p7YR4QHP2JB826bwd0um1f3buahqNLF6EzMkjhdWG-uUxTg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent flex items-end p-6 pointer-events-none">
+<div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-4 rounded-lg shadow-xl inline-flex items-center gap-4">
+<div class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-icons">location_on</span>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-slate-500">Pratinjau Lokasi</p>
+<p class="text-sm font-semibold">Tentukan koordinat pendaratan ikan...</p>
+</div>
+<button class="pointer-events-auto ml-4 px-4 py-2 bg-primary text-white text-xs font-bold rounded-md hover:bg-primary/90">
+                        Atur Peta
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</body></html>
